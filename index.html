@@ -1,969 +1,773 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sachin Gupta · WordPress Publisher & Content QA</title>
-<meta name="description" content="Sachin Gupta – WordPress Publisher and CMS content specialist. 1,000+ articles a month across 10+ WordPress sites, each checked before it goes live.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sachin Gupta — WordPress Publisher &amp; Content QA Engineer</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
-:root{
-  --bg:#F4F6FB; --surface:#FFFFFF; --surface-2:#EAEEF7; --ink:#18203A; --ink-2:#4F5877; --ink-3:#7A829E; --line:#DCE1ED;
-  --accent:#4B57D1; --accent-2:#7B6BE0; --accent-soft:#E4E7FB;
-  --pass:#1C9670; --pass-soft:#DAF2E9; --warn:#B9761A; --warn-soft:#FBEFD9; --fail:#CC4257; --fail-soft:#FBE2E6;
-  --dev:#7656C4; --dev-soft:#ECE5FA; --tip:#2A84AF; --tip-soft:#DFF0F8;
-  --blob1:#C9D0FF; --blob2:#CDEFE3; --blob3:#F6DCE6;
-  --shadow:0 1px 2px rgba(24,32,58,.05),0 12px 32px -12px rgba(24,32,58,.18);
-  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0E1328; --surface:#161C36; --surface-2:#1D2445; --ink:#E8EBF7; --ink-2:#AAB2CF; --ink-3:#7F88AA; --line:#2A3258;
-    --accent:#8F98FF; --accent-2:#B3A6FF; --accent-soft:#252C5C;
-    --pass:#4FCB9E; --pass-soft:#163A31; --warn:#EBB15A; --warn-soft:#3A2E1A; --fail:#F27A8A; --fail-soft:#3E1F2A;
-    --dev:#B59BFF; --dev-soft:#2C2452; --tip:#6CC3EA; --tip-soft:#163246;
-    --blob1:#283383; --blob2:#14453A; --blob3:#4A1F3C;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -16px rgba(0,0,0,.6);
-    color-scheme:dark;
+  :root {
+    --bg: #070b14;
+    --bg2: #0d1526;
+    --panel: rgba(16, 24, 42, 0.78);
+    --panel2: rgba(24, 35, 58, 0.72);
+    --line: rgba(148, 163, 184, 0.16);
+    --line-strong: rgba(148, 163, 184, 0.3);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #6366f1;
+    --accent2: #8b5cf6;
+    --cyan: #06b6d4;
+    --pass: #22c55e;
+    --pass-bg: rgba(34, 197, 94, 0.14);
+    --warn: #f59e0b;
+    --warn-bg: rgba(245, 158, 11, 0.15);
+    --fail: #ef4444;
+    --fail-bg: rgba(239, 68, 68, 0.15);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
-}
-:root[data-theme="dark"]{
-  --bg:#0E1328; --surface:#161C36; --surface-2:#1D2445; --ink:#E8EBF7; --ink-2:#AAB2CF; --ink-3:#7F88AA; --line:#2A3258;
-  --accent:#8F98FF; --accent-2:#B3A6FF; --accent-soft:#252C5C;
-  --pass:#4FCB9E; --pass-soft:#163A31; --warn:#EBB15A; --warn-soft:#3A2E1A; --fail:#F27A8A; --fail-soft:#3E1F2A;
-  --dev:#B59BFF; --dev-soft:#2C2452; --tip:#6CC3EA; --tip-soft:#163246;
-  --blob1:#283383; --blob2:#14453A; --blob3:#4A1F3C;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -16px rgba(0,0,0,.6);
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
-img{max-width:100%}
-a{color:inherit}
-:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
-h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:700;max-width:18ch}
-.lede{color:var(--ink-2);font-size:1.12rem;max-width:58ch;margin:.9rem 0 0}
-section{padding:clamp(72px,10vw,128px) 0;position:relative}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: radial-gradient(1200px 620px at 15% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
+                radial-gradient(900px 520px at 88% 4%, rgba(6, 182, 212, 0.14), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #a5b4fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  #mesh {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; opacity: 0.68;
+  }
+  .layer { position: relative; z-index: 1; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
 
-/* ===== Nav ===== */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-.nav.scrolled{border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.1rem}
-.mono{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:.95rem;font-weight:800;letter-spacing:-.04em}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
-.nav ul a{display:block;text-decoration:none;color:var(--ink-2);font-weight:500;font-size:.95rem;padding:8px 12px;border-radius:999px;transition:background .2s,color .2s}
-.nav ul a:hover,.nav ul a.active{color:var(--ink);background:var(--surface-2)}
-.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
-.icon-btn svg{width:18px;height:18px}
-.menu-btn{display:none}
-@media (max-width:860px){
-  .nav ul{position:fixed;top:calc(env(safe-area-inset-top,0px) + 68px);left:12px;right:12px;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.25s}
-  .nav ul.open{opacity:1;transform:none;pointer-events:auto}
-  .nav ul a{padding:12px 14px}
-  .menu-btn{display:grid;margin-left:auto}
-  .nav .theme{margin-left:0}
-}
+  /* Navbar */
+  header.nav {
+    position: sticky; top: 0; z-index: 20;
+    border-bottom: 1px solid var(--line);
+    background: rgba(7, 11, 20, 0.8);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 13px 22px; max-width: 1140px; margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15.5px; color: var(--text); }
+  .mark {
+    width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+  }
+  nav.links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  nav.links a { color: var(--muted); font-size: 13.5px; font-weight: 600; transition: color 0.15s; }
+  nav.links a:hover { color: var(--text); text-decoration: none; }
 
-/* ===== Hero ===== */
-.hero{padding:clamp(40px,7vw,90px) 0 clamp(60px,8vw,100px);overflow:hidden}
-.blobs{position:absolute;inset:-10% -10% auto;height:120%;z-index:-1;pointer-events:none;filter:blur(70px);opacity:.75}
-.blob{position:absolute;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
-.blob.a{width:520px;height:520px;background:var(--blob1);left:-6%;top:-8%}
-.blob.b{width:440px;height:440px;background:var(--blob2);right:4%;top:6%;animation-delay:-8s}
-.blob.c{width:380px;height:380px;background:var(--blob3);left:38%;top:42%;animation-delay:-14s}
-@keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
-.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;color:var(--ink-2);box-shadow:var(--shadow)}
-.status i{width:9px;height:9px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 0 var(--pass);animation:ping 2.2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pass) 60%,transparent)}80%,100%{box-shadow:0 0 0 10px transparent}}
-.hero h1{font-size:clamp(3.2rem,8.6vw,6.4rem);font-weight:800;letter-spacing:-.045em;margin:22px 0 0;line-height:.95}
-.hero h1 span{display:block}
-.hero .role{font-family:var(--display);font-size:clamp(1.25rem,2.4vw,1.65rem);font-weight:600;color:var(--ink-2);margin:18px 0 0;letter-spacing:-.01em}
-.hero p.intro{font-size:1.12rem;color:var(--ink-2);max-width:52ch;margin:18px 0 0}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--body);transition:transform .2s,box-shadow .2s,background .2s}
-.btn.primary{background:var(--ink);color:var(--bg)}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--accent)}
-.btn svg{width:18px;height:18px}
+  /* Buttons & Glass Cards */
+  .glass {
+    background: var(--panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border: 0; border-radius: 10px;
+    font-size: 14px; font-weight: 700; color: #fff; cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+    transition: transform 0.15s, filter 0.15s;
+  }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); text-decoration: none; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+    color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); background: rgba(99, 102, 241, 0.14); text-decoration: none; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+    border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .pill.pass { background: var(--pass-bg); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+  .pill.warn { background: var(--warn-bg); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .pill.fail { background: var(--fail-bg); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+  .pill.info { background: rgba(99, 102, 241, 0.15); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.35); }
 
-/* Hero QA card */
-.qa-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;position:relative}
-.qa-top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface-2)}
-.qa-top .dot{width:11px;height:11px;border-radius:50%;background:var(--line)}
-.qa-top .url{margin-left:10px;flex:1;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:5px 12px;font-size:.82rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qa-body{padding:20px 22px 22px}
-.qa-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.qa-head h3{font-size:1.15rem;font-weight:700;line-height:1.25}
-.qa-head small{display:block;color:var(--ink-3);font-size:.85rem;margin-top:4px;font-family:var(--body);font-weight:400;letter-spacing:0}
-.verdict{flex:none;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--surface-2);color:var(--ink-2);transition:background .4s,color .4s}
-.verdict.run{background:var(--accent-soft);color:var(--accent)}
-.verdict.warn{background:var(--warn-soft);color:var(--warn)}
-.verdict.good{background:var(--pass-soft);color:var(--pass)}
-.checks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:4px}
-.checks li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:11px;font-size:.95rem;transition:background .35s}
-.checks li .st{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid var(--line);transition:all .35s}
-.checks li .st svg{width:12px;height:12px;opacity:0;transform:scale(.4);transition:.3s}
-.checks li .lbl{flex:1;color:var(--ink-2);transition:color .3s}
-.checks li .val{font-size:.82rem;color:var(--ink-3)}
-.checks li.run{background:var(--accent-soft)}
-.checks li.run .st{border-color:var(--accent);border-top-color:transparent;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.checks li.pass .st{background:var(--pass);border-color:var(--pass)}
-.checks li.pass .st svg{opacity:1;transform:none;color:#fff}
-.checks li.pass .lbl,.checks li.warn .lbl{color:var(--ink)}
-.checks li.warn{background:var(--warn-soft)}
-.checks li.warn .st{background:var(--warn);border-color:var(--warn)}
-.checks li.warn .val{color:var(--warn);font-weight:600}
-.qa-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
-.qa-foot .today{font-size:.88rem;color:var(--ink-3)}
-.qa-foot .today b{font-family:var(--display);font-size:1.5rem;color:var(--ink);display:inline-block;min-width:2.2ch;font-variant-numeric:tabular-nums}
-.pub{padding:10px 18px;border-radius:12px;font-weight:600;font-size:.92rem;background:var(--surface-2);color:var(--ink-3);border:none;font-family:var(--body);transition:all .4s}
-.pub.ready{background:var(--accent);color:#fff;box-shadow:0 8px 22px -8px var(--accent)}
-.pub.done{background:var(--pass);color:#fff}
-.float-chip{position:absolute;right:-14px;bottom:86px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:10px 14px;font-size:.85rem;display:flex;gap:8px;align-items:center;opacity:0;transform:translateY(10px);transition:.5s}
-.float-chip.show{opacity:1;transform:none}
-.hero-visual{position:relative}
-.hero-grid>*,.flow>*,.demo>*,.ba-grid>*,.exp-grid>*,.slide>*{min-width:0}
-@media (max-width:940px){.hero-grid{grid-template-columns:1fr}.float-chip{right:12px}}
+  section { padding: 42px 0; }
+  .sec-title { font-size: clamp(22px, 2.8vw, 28px); margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sec-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 24px; max-width: 66ch; }
 
-/* ===== Stats + marquee ===== */
-.stats{padding:0 0 clamp(56px,8vw,96px)}
-.stat-row{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:24px;background:var(--surface);overflow:hidden}
-.stat{padding:26px 26px 24px;border-left:1px solid var(--line)}
-.stat:first-child{border-left:0}
-.stat b{display:block;font-family:var(--display);font-size:clamp(2.2rem,4.5vw,3.3rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:10px;color:var(--ink-2);font-size:.95rem;line-height:1.4}
-@media (max-width:760px){.stat-row{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
-.marquee{margin-top:28px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee-track{display:flex;gap:12px;width:max-content;animation:slide 48s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:500;font-size:.95rem;white-space:nowrap;color:var(--ink-2)}
-.pill i{width:8px;height:8px;border-radius:3px;background:var(--c,var(--accent))}
+  /* Hero */
+  .hero { padding: 54px 0 36px; }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: rgba(99, 102, 241, 0.14); border: 1px solid rgba(99, 102, 241, 0.35); color: #c7d2fe;
+  }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 10px var(--pass); }
+  .hero h1 {
+    font-size: clamp(32px, 4.6vw, 50px); line-height: 1.12; letter-spacing: -0.03em;
+    margin: 16px 0 12px;
+    background: linear-gradient(135deg, #fff 15%, #a5b4fc 60%, #67e8f9 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .lede { font-size: 17px; color: var(--muted); max-width: 68ch; margin: 0 0 22px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .metric { padding: 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+  .metric strong { display: block; font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+  .metric span { font-size: 12.5px; color: var(--muted); }
 
-/* ===== Section head ===== */
-.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+  /* Interactive 6-Stage Workflow */
+  .wf-pipeline {
+    display: flex; align-items: stretch; gap: 6px; overflow-x: auto; padding-bottom: 8px;
+  }
+  .wf-node {
+    flex: 1; min-width: 148px; text-align: left; padding: 14px 13px;
+    border-radius: 12px; background: rgba(15, 23, 42, 0.72);
+    border: 1px solid var(--line); color: var(--text); cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+  .wf-node:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .wf-node.done { border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.08); }
+  .wf-node.active {
+    border-color: var(--cyan);
+    background: linear-gradient(155deg, rgba(99, 102, 241, 0.22), rgba(6, 182, 212, 0.14));
+    box-shadow: 0 0 24px rgba(6, 182, 212, 0.2);
+  }
+  .wf-num {
+    display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px;
+    font-size: 11px; font-weight: 800; background: rgba(148, 163, 184, 0.2); margin-bottom: 8px;
+  }
+  .wf-node.active .wf-num { background: var(--cyan); color: #082f49; }
+  .wf-node.done .wf-num { background: var(--pass); color: #052e16; }
+  .wf-node b { display: block; font-size: 13.5px; line-height: 1.3; }
+  .wf-node small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .wf-arrow {
+    display: grid; place-items: center; flex-shrink: 0; padding: 0 2px;
+    background: none; border: 0; cursor: pointer; color: var(--muted);
+    font-size: 18px; font-weight: 800; transition: color 0.2s, text-shadow 0.2s;
+  }
+  .wf-arrow.lit { color: var(--cyan); text-shadow: 0 0 12px var(--cyan); animation: arrowPulse 1.5s infinite; }
+  @keyframes arrowPulse { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+  .wf-detail { margin-top: 16px; padding: 20px 22px; }
+  .wf-detail-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
+  .wf-list { list-style: none; padding: 0; margin: 10px 0 0; }
+  .wf-list li { display: flex; gap: 8px; align-items: flex-start; margin: 7px 0; font-size: 13.5px; color: #cbd5e1; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tag {
+    font-size: 12px; padding: 4px 10px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.8); border: 1px solid var(--line); color: #cbd5e1;
+  }
 
-/* ===== Project carousel ===== */
-.car-ctrl{display:flex;gap:10px}
-.car-ctrl button{width:50px;height:50px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
-.car-ctrl button:hover{border-color:var(--accent);background:var(--accent-soft)}
-.car-ctrl svg{width:20px;height:20px}
-.carousel{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;scroll-behavior:smooth}
-.carousel::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.05fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:30px;overflow:hidden;min-height:540px}
-.slide .vis{position:relative;padding:34px;display:grid;place-items:center;background:var(--tint);overflow:hidden}
-.slide .txt{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column}
-.slide .kind{font-size:.9rem;color:var(--accent);font-weight:600}
-.slide h3{font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:700;margin:10px 0 0}
-.slide p{color:var(--ink-2);margin:14px 0 0;max-width:52ch}
-.cs{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:22px 0 0;font-size:.95rem}
-.cs dt{font-weight:600;color:var(--ink)}
-.cs dd{margin:0;color:var(--ink-2)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:24px}
-.tags span{font-size:.82rem;padding:5px 11px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:24px}
-.dots button{width:10px;height:10px;border-radius:999px;border:0;background:var(--line);cursor:pointer;padding:0;transition:width .35s,background .35s}
-.dots button.on{width:34px;background:var(--accent)}
-@media (max-width:900px){.slide{grid-template-columns:1fr;min-height:0}.slide .vis{min-height:300px}}
+  /* Playground */
+  .play-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+  .sim-card, .slider-card { padding: 22px; }
+  .sim-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .sim-pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .sp-step {
+    padding: 8px 10px; border-radius: 8px; font-size: 11.5px; color: var(--muted);
+    background: rgba(7, 11, 20, 0.6); border: 1px solid var(--line); text-align: center;
+  }
+  .sp-step.active { border-color: var(--accent); color: #fff; background: rgba(99, 102, 241, 0.16); }
+  .sp-step.done { border-color: rgba(34, 197, 94, 0.45); color: #86efac; background: rgba(34, 197, 94, 0.1); }
+  .sim-body { display: grid; grid-template-columns: 1fr 140px; gap: 16px; align-items: start; }
+  .issue-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 11px 12px; border-radius: 10px; margin-bottom: 9px;
+    background: rgba(7, 11, 20, 0.62); border: 1px solid var(--line);
+  }
+  .issue-item.fixed { opacity: 0.62; border-color: rgba(34, 197, 94, 0.35); }
+  .issue-meta b { display: block; font-size: 13.5px; }
+  .issue-meta small { font-size: 12px; color: var(--muted); }
+  .fix-btn {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-strong);
+    background: var(--panel2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .fix-btn:hover { border-color: var(--accent); }
+  .fix-btn.done { background: var(--pass-bg); border-color: rgba(34, 197, 94, 0.45); color: #4ade80; }
 
-/* project visuals */
-.mock{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);width:100%;max-width:420px;font-size:.85rem;overflow:hidden}
-.mock-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600}
-.sev{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
-.sev:last-child{border-bottom:0}
-.chip{font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.chip.f{background:var(--fail-soft);color:var(--fail)}.chip.w{background:var(--warn-soft);color:var(--warn)}.chip.h{background:var(--accent-soft);color:var(--accent)}.chip.d{background:var(--dev-soft);color:var(--dev)}.chip.t{background:var(--tip-soft);color:var(--tip)}.chip.p{background:var(--pass-soft);color:var(--pass)}
-.sev span:last-child{color:var(--ink-2)}
-.floaty{animation:bob 6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.editor{display:grid;grid-template-columns:1fr;gap:14px;width:100%;max-width:440px}
-.blk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
-.blk em{font-style:normal;font-size:.72rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px;flex:none}
-.blk .bar{height:8px;border-radius:5px;background:var(--surface-2);flex:1}
-.blk.h2{margin-left:18px}.blk.h3{margin-left:36px}
-.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:470px}
-.col{background:color-mix(in srgb,var(--surface) 70%,transparent);border-radius:14px;padding:10px;display:grid;gap:8px;align-content:start;min-height:220px}
-.col h4{margin:0 0 2px;font-size:.75rem;font-weight:600;color:var(--ink-2);font-family:var(--body)}
-.card-s{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:var(--shadow)}
-.card-s .bar{height:6px;border-radius:4px;background:var(--surface-2);margin-bottom:6px}
-.card-s .bar.s{width:60%}
-.card-s i{display:block;width:26px;height:6px;border-radius:4px;background:var(--c)}
-.mover{animation:move 7s ease-in-out infinite}
-@keyframes move{0%,20%{transform:translate(0,0)}45%,70%{transform:translate(calc(100% + 18px),0)}95%,100%{transform:translate(0,0)}}
-.tbl-mini{width:100%;max-width:440px;display:grid;gap:12px}
-.tbl-mini .frame{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow);overflow:hidden;position:relative}
-.tbl-mini .lbl{font-size:.75rem;font-weight:600;margin-bottom:8px;display:flex;gap:8px;align-items:center}
-.tbl-mini .rows{display:grid;gap:5px}
-.tbl-mini .r{display:grid;gap:5px}
-.tbl-mini .r span{height:12px;border-radius:4px;background:var(--surface-2)}
-.tbl-mini .r.h span{background:var(--accent-soft)}
-.tbl-mini .bad .r{grid-template-columns:repeat(6,90px)}
-.tbl-mini .bad::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:repeating-linear-gradient(var(--fail) 0 6px,transparent 6px 11px)}
-.tbl-mini .good .r{grid-template-columns:repeat(6,1fr)}
+  /* Score ring */
+  .ring-wrap { text-align: center; padding: 12px; border-radius: 12px; background: rgba(7, 11, 20, 0.55); border: 1px solid var(--line); }
+  .ring-box { position: relative; width: 104px; height: 104px; margin: 0 auto 8px; display: grid; place-items: center; }
+  .ring-box svg { width: 104px; height: 104px; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: rgba(148, 163, 184, 0.16); stroke-width: 8; }
+  .ring-fg { fill: none; stroke: url(#simGrad); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+  .ring-num { position: absolute; font-size: 24px; font-weight: 800; }
 
-/* ===== Workflow ===== */
-.flow{display:grid;grid-template-columns:330px 1fr;gap:clamp(24px,4vw,56px);align-items:start}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;position:relative}
-.steps::before{content:"";position:absolute;left:27px;top:24px;bottom:24px;width:2px;background:var(--line)}
-.steps .prog{position:absolute;left:27px;top:24px;width:2px;background:var(--accent);transition:height .6s cubic-bezier(.6,0,.2,1);height:0}
-.steps button{position:relative;display:flex;align-items:center;gap:16px;width:100%;padding:12px 14px 12px 10px;border:0;background:none;border-radius:16px;cursor:pointer;text-align:left;font-family:var(--body);font-size:1rem;color:var(--ink-2);transition:background .25s,color .25s}
-.steps button:hover{background:var(--surface)}
-.steps button .n{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--surface);border:1.5px solid var(--line);font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--ink-3);transition:all .3s;position:relative;z-index:1}
-.steps button.done .n{border-color:var(--accent);color:var(--accent)}
-.steps button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
-.steps button.on .n{background:var(--accent);border-color:var(--accent);color:#fff}
-.steps button b{font-weight:600}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,44px);min-height:420px;position:relative;overflow:hidden}
-.panel-inner{animation:panelIn .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes panelIn{from{opacity:0;transform:translateY(14px)}}
-.panel h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700}
-.panel p{color:var(--ink-2);max-width:56ch;margin:12px 0 0}
-.panel ul{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.panel li{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--surface-2);font-size:.95rem}
-.panel li svg{width:18px;height:18px;flex:none;color:var(--pass);margin-top:3px}
-.panel .tool{display:inline-flex;margin-top:22px;font-size:.88rem;color:var(--ink-3);gap:6px;flex-wrap:wrap;align-items:center}
-.panel .tool span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
-@media (max-width:880px){.flow{grid-template-columns:1fr}.panel ul{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,1fr)}.steps::before,.steps .prog{display:none}.steps button{flex-direction:column;gap:8px;text-align:center;font-size:.85rem;padding:12px 6px}}
+  /* Before/After Table Slider */
+  .ba-wrap {
+    position: relative; height: 250px; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--line); background: #0b1220; user-select: none; margin-top: 12px;
+  }
+  .ba-layer { position: absolute; inset: 0; padding: 16px; }
+  .ba-after { background: #0d172a; }
+  .ba-before { background: #1e1318; clip-path: inset(0 50% 0 0); }
+  .ba-label {
+    display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 6px; margin-bottom: 10px;
+  }
+  .ba-mini-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .ba-mini-tbl th, .ba-mini-tbl td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+  .ba-bad-tbl { width: 520px; }
+  .ba-handle {
+    position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--cyan);
+    box-shadow: 0 0 14px var(--cyan); cursor: ew-resize;
+  }
+  .ba-knob {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 34px; height: 34px; border-radius: 50%; background: var(--cyan); color: #082f49;
+    display: grid; place-items: center; font-weight: 800; font-size: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
 
-/* ===== QA demo ===== */
-.qa-sec{background:linear-gradient(180deg,transparent,var(--surface-2) 18%,var(--surface-2) 82%,transparent)}
-.demo{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
-.findings{background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden}
-.findings-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.findings-h b{font-family:var(--display);font-size:1.1rem}
-.findings-h small{color:var(--ink-3)}
-.find{display:flex;gap:14px;align-items:flex-start;padding:16px 22px;border-bottom:1px solid var(--line);transition:background .3s,opacity .3s}
-.find:last-child{border-bottom:0}
-.find.fixed{background:color-mix(in srgb,var(--pass-soft) 55%,transparent)}
-.find.fixed .ftxt b{text-decoration:line-through;text-decoration-color:var(--pass);text-decoration-thickness:2px;color:var(--ink-3)}
-.tick{appearance:none;-webkit-appearance:none;margin:2px 0 0;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);background:var(--surface);cursor:pointer;flex:none;display:grid;place-items:center;transition:all .25s}
-.tick:checked{background:var(--pass);border-color:var(--pass)}
-.tick:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.tick:disabled{opacity:.4;cursor:not-allowed}
-.ftxt{flex:1;min-width:0}
-.ftxt b{display:block;font-weight:600;font-size:1rem}
-.ftxt span{display:block;color:var(--ink-2);font-size:.92rem;margin-top:3px}
-.ftxt .why{display:none;margin-top:8px;font-size:.88rem;color:var(--ink-3);padding-left:12px;border-left:2px solid var(--line)}
-.find.open .why{display:block}
-.find .more{background:none;border:0;color:var(--accent);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;padding:6px 0 0}
-.score{position:sticky;top:100px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px;text-align:center}
-.ring{width:170px;height:170px;margin:4px auto 0;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:12}
-.ring .bgc{stroke:var(--surface-2)}
-.ring .fg{stroke:var(--fail);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1),stroke .5s}
-.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:2.6rem;font-weight:800;letter-spacing:-.03em}
-.score .vd{display:inline-block;margin-top:16px;padding:8px 16px;border-radius:999px;font-weight:700;font-family:var(--display);font-size:1.05rem;transition:all .4s}
-.vd.no{background:var(--fail-soft);color:var(--fail)}.vd.mid{background:var(--warn-soft);color:var(--warn)}.vd.ok{background:var(--pass-soft);color:var(--pass)}
-.score p{font-size:.9rem;color:var(--ink-2);margin:14px 0 0}
-.score .reset{margin-top:16px;background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:12px;padding:9px 16px;font:inherit;font-size:.9rem;cursor:pointer}
-.score .reset:hover{border-color:var(--accent);color:var(--ink)}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.burst{position:absolute;pointer-events:none;inset:0}
-.burst i{position:absolute;left:50%;top:40%;width:8px;height:8px;border-radius:2px;animation:burst 1s ease-out forwards}
-@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
-@media (max-width:900px){.demo{grid-template-columns:1fr}.score{position:static}}
+  /* Selected Work */
+  .work-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .flagship {
+    padding: 26px;
+    border: 1px solid rgba(99, 102, 241, 0.45);
+    background: linear-gradient(145deg, rgba(22, 32, 58, 0.88), rgba(13, 21, 38, 0.88));
+  }
+  .sub-work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .work-card { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .work-card h3 { margin: 8px 0; font-size: 17px; }
+  .work-card p { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
 
-/* ===== Before/after ===== */
-.ba-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:center}
-.ba-notes{display:grid;gap:14px;margin-top:26px}
-.ba-notes div{display:flex;gap:14px;align-items:flex-start}
-.ba-notes .k{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
-.ba-notes .k svg{width:18px;height:18px}
-.ba-notes b{display:block}
-.ba-notes span{color:var(--ink-2);font-size:.95rem}
-.compare{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);user-select:none;touch-action:pan-y;aspect-ratio:16/11}
-.compare .layer{position:absolute;inset:0;padding:26px 24px}
-.compare .before{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0);background:var(--surface)}
-.compare .after{background:var(--surface)}
-.compare .tag{position:absolute;top:14px;font-size:.78rem;font-weight:700;padding:5px 11px;border-radius:999px;z-index:3}
-.compare .before .tag{left:14px;background:var(--fail-soft);color:var(--fail)}
-.compare .after .tag{right:14px;background:var(--pass-soft);color:var(--pass)}
-.page-art{font-size:clamp(.62rem,1.25vw,.8rem);padding-top:28px}
-.page-art .ttl{font-family:var(--display);font-weight:700;font-size:1.35em;margin:0 0 4px}
-.page-art .ln{height:7px;border-radius:4px;background:var(--surface-2);margin:7px 0}
-.page-art table{border-collapse:collapse;margin-top:14px}
-.page-art th,.page-art td{border:1px solid var(--line);padding:6px 9px;text-align:left}
-.page-art th{background:var(--accent-soft);color:var(--ink);font-weight:600}
-.before table{width:900px;white-space:nowrap}
-.before .cut{position:absolute;top:0;bottom:0;right:0;width:4px;background:repeating-linear-gradient(var(--fail) 0 8px,transparent 8px 14px)}
-.after .tw{overflow-x:auto;max-width:100%;border-radius:10px}
-.after table{width:100%;table-layout:fixed}
-.after td,.after th{word-break:break-word}
-.handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:var(--ink);transform:translateX(-50%);z-index:4;pointer-events:none}
-.handle::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.handle svg{position:absolute;top:50%;left:50%;width:24px;height:24px;transform:translate(-50%,-50%);color:var(--bg);z-index:1}
-.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
-@media (max-width:900px){.ba-grid{grid-template-columns:1fr}.compare{aspect-ratio:4/3.4}}
+  /* Skills, Experience, Education, Contact */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .info-card { padding: 22px; }
+  .info-card h3 { margin: 0 0 12px; font-size: 17px; }
+  .exp-item { padding: 12px 0; border-top: 1px solid var(--line); }
+  .exp-item:first-of-type { border-top: none; padding-top: 0; }
+  .exp-item b { font-size: 14.5px; }
+  .exp-item small { display: block; color: var(--cyan); font-size: 12px; margin: 2px 0 5px; font-weight: 600; }
+  .exp-item p { margin: 0; color: var(--muted); font-size: 13px; }
 
-/* ===== Skills ===== */
-.skills{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
-.sk{grid-column:span 4;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;position:relative;overflow:hidden;transition:border-color .3s}
-.sk:hover{border-color:var(--c)}
-.sk.wide{grid-column:span 8}
-.sk .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
-.sk .ic svg{width:22px;height:22px}
-.sk h3{font-size:1.3rem;font-weight:700;margin:16px 0 0}
-.sk p{margin:8px 0 0;color:var(--ink-2);font-size:.95rem}
-.sk .list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.sk .list span{font-size:.86rem;padding:6px 12px;border-radius:999px;background:var(--surface-2);color:var(--ink)}
-@media (max-width:980px){.sk,.sk.wide{grid-column:span 6}}
-@media (max-width:640px){.sk,.sk.wide{grid-column:span 12}}
+  footer {
+    border-top: 1px solid var(--line); padding: 28px 0 42px;
+    color: var(--muted); font-size: 13px; text-align: center;
+  }
 
-/* ===== Experience ===== */
-.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
-.tl{list-style:none;margin:0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--line))}
-.tl li{position:relative;padding:0 0 34px 42px}
-.tl li:last-child{padding-bottom:0}
-.tl li::before{content:"";position:absolute;left:2px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
-.tl li.now::before{background:var(--accent);box-shadow:0 0 0 6px var(--accent-soft)}
-.tl time{font-size:.88rem;color:var(--ink-3);font-weight:500}
-.tl h3{font-size:1.3rem;font-weight:700;margin:4px 0 0}
-.tl .where{color:var(--ink-2);font-size:.95rem;margin-top:2px}
-.tl p{margin:10px 0 0;color:var(--ink-2);font-size:.95rem}
-.edu{display:grid;gap:14px}
-.edu-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
-.edu-card time{font-size:.85rem;color:var(--ink-3)}
-.edu-card h3{font-size:1.15rem;font-weight:700;margin:4px 0 2px}
-.edu-card span{color:var(--ink-2);font-size:.95rem}
-.lang{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.lang span{font-size:.88rem;padding:6px 12px;border-radius:999px;background:var(--surface-2)}
-@media (max-width:860px){.exp-grid{grid-template-columns:1fr}}
-.subh{font-family:var(--display);font-size:1.05rem;font-weight:700;color:var(--ink-2);margin:0 0 16px}
-
-/* ===== Contact ===== */
-.contact-box{position:relative;border-radius:36px;overflow:hidden;padding:clamp(40px,7vw,88px);background:linear-gradient(140deg,var(--accent),var(--accent-2));color:#fff;isolation:isolate}
-.contact-box::before,.contact-box::after{content:"";position:absolute;border-radius:50%;z-index:-1;filter:blur(10px);opacity:.35}
-.contact-box::before{width:420px;height:420px;background:#fff;right:-120px;top:-160px;opacity:.14}
-.contact-box::after{width:300px;height:300px;background:#7CF0C8;left:-80px;bottom:-140px;opacity:.25}
-.contact-box h2{color:#fff;max-width:16ch;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800}
-.contact-box p{color:rgba(255,255,255,.86);max-width:50ch;font-size:1.1rem;margin:16px 0 0}
-.c-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.c-links a{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:600;transition:background .2s,transform .2s}
-.c-links a:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
-.c-links a.main{background:#fff;color:#2D3399}
-.c-links svg{width:18px;height:18px}
-.copied{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.3s;z-index:90;pointer-events:none}
-.copied.show{opacity:1;transform:translate(-50%,0)}
-footer{padding:36px 0 44px;color:var(--ink-3);font-size:.9rem}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-/* ===== Reveal ===== */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-.hero .ld{opacity:0;transform:translateY(22px);animation:ld .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 110ms + 120ms)}
-@keyframes ld{to{opacity:1;transform:none}}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--pass));z-index:100}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv,.hero .ld{opacity:1;transform:none}
-}
+  @media (max-width: 900px) {
+    .metrics, .sub-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .play-grid, .wf-detail-grid, .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .metrics, .sub-work-grid, .sim-body { grid-template-columns: 1fr; }
+    .sim-pipe { grid-template-columns: repeat(2, 1fr); }
+    nav.links { display: none; }
+  }
 </style>
 </head>
 <body>
-<div id="progress"></div>
+<canvas id="mesh"></canvas>
 
-<nav class="nav" id="nav" aria-label="Main">
-  <div class="wrap">
-    <a href="#top" class="brand"><span class="mono">SG</span>Sachin Gupta</a>
-    <ul id="menu">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#qa">QA demo</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <button class="icon-btn theme" id="themeBtn" aria-label="Switch light or dark theme">
-      <svg id="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
-  </div>
-</nav>
-
-<main id="top">
-<!-- ================= HERO ================= -->
-<header class="hero">
-  <div class="blobs" aria-hidden="true"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="status ld" style="--d:0"><i></i>Open to new roles · Noida, India</span>
-      <h1 class="ld" style="--d:1"><span>Sachin</span><span>Gupta</span></h1>
-      <p class="role ld" style="--d:2">WordPress Publisher, CMS content specialist and content QA</p>
-      <p class="intro ld" style="--d:3">I take content from brief to live page across 10+ WordPress sites, more than 1,000 articles a month. Every post gets a structured pre-publish check, so headings, media, links and metadata are right before readers ever see them.</p>
-      <div class="ctas ld" style="--d:4">
-        <a href="#work" class="btn primary">See my work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-        <a href="#contact" class="btn ghost">Get in touch</a>
-      </div>
-    </div>
-
-    <div class="hero-visual ld" style="--d:3">
-      <div class="qa-card" aria-label="Animated example of a pre-publish check">
-        <div class="qa-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">yoursite.com/how-to-choose-a-standing-desk</span></div>
-        <div class="qa-body">
-          <div class="qa-head">
-            <h3>How to choose a standing desk<small>Pre-publish check · 8 rules</small></h3>
-            <span class="verdict" id="verdict">Waiting</span>
-          </div>
-          <ul class="checks" id="checks"></ul>
-          <div class="qa-foot">
-            <span class="today">Published today <b id="todayCount">106</b></span>
-            <button class="pub" id="pubBtn" tabindex="-1" aria-hidden="true">Publish</button>
-          </div>
-        </div>
-      </div>
-      <div class="float-chip" id="chip"><span class="chip p">Live</span>Post published and indexed</div>
-    </div>
+<header class="nav layer">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="mark">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      Sachin Gupta
+    </a>
+    <nav class="links">
+      <a href="#workflow">Workflow</a>
+      <a href="#playground">Live QA Sandbox</a>
+      <a href="#work">Selected Work</a>
+      <a href="#background">Skills &amp; Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
-<!-- ================= STATS ================= -->
-<div class="stats">
-  <div class="wrap">
-    <div class="stat-row rv">
-      <div class="stat"><b data-count="1000" data-suffix="+">0</b><span>articles published every month</span></div>
-      <div class="stat"><b data-count="10" data-suffix="+">0</b><span>WordPress sites managed at once</span></div>
-      <div class="stat"><b data-count="107">0</b><span>articles in one day, my personal best</span></div>
-      <div class="stat"><b data-count="35" data-prefix="~">0</b><span>automated checks in the QA tool I built</span></div>
+<main id="top" class="layer">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="status-badge">
+      <span class="pulse"></span>
+      Noida, India · Open to new roles · Notice Period
     </div>
-    <div class="marquee" aria-label="Tools I use">
-      <div class="marquee-track" id="marquee"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= WORK CAROUSEL ================= -->
-<section id="work">
-  <div class="wrap">
-    <div class="shead rv">
-      <div>
-        <h2>Selected work</h2>
-        <p class="lede">Four case studies from day-to-day publishing. Client names and private details are left out on purpose.</p>
-      </div>
-      <div class="car-ctrl">
-        <button id="prev" aria-label="Previous case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button id="next" aria-label="Next case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
+    <h1>Sachin Gupta — WordPress Publisher, CMS Content Specialist &amp; Content QA Engineer</h1>
+    <p class="lede">
+      I manage high-volume WordPress publishing pipelines across 10+ properties and build automated pre-publish QA systems that catch SEO, structure, broken-link, and image-compliance issues before articles go live.
+    </p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#workflow">Explore Workflow →</a>
+      <a class="btn-ghost" href="#playground">Try Live QA Sandbox</a>
+      <a class="btn-ghost" href="https://publishing-qa-hub-0033.onrender.com/" target="_blank" rel="noopener">View Publishing QA Hub ↗</a>
     </div>
 
-    <div class="carousel rv" id="carousel" aria-roledescription="carousel" tabindex="0">
-      <!-- 1 -->
-      <article class="slide" aria-roledescription="slide" aria-label="1 of 4">
-        <div class="vis" style="--tint:linear-gradient(150deg,var(--accent-soft),var(--surface-2))">
-          <div class="mock floaty">
-            <div class="mock-h"><span>Audit · 20 posts</span><span class="chip f">Not ready</span></div>
-            <div class="sev"><span class="chip f">Must fix</span><span>Heading jumps from H2 to H4</span></div>
-            <div class="sev"><span class="chip f">Must fix</span><span>Link points to a hijacked domain</span></div>
-            <div class="sev"><span class="chip w">Should fix</span><span>3 images missing alt text</span></div>
-            <div class="sev"><span class="chip h">Check by hand</span><span>Author bio looks generic</span></div>
-            <div class="sev"><span class="chip d">For your developer</span><span>Theme outputs two H1s</span></div>
-            <div class="sev"><span class="chip t">Tip</span><span>Paragraph over 150 words</span></div>
+    <div class="metrics">
+      <div class="metric"><strong data-count="1000" data-suffix="+">1,000+</strong><span>Articles / Month Published</span></div>
+      <div class="metric"><strong data-count="10" data-suffix="+">10+</strong><span>WordPress Sites Managed</span></div>
+      <div class="metric"><strong data-count="107" data-suffix="">107</strong><span>Articles in a Single Day (Best)</span></div>
+      <div class="metric"><strong data-count="35" data-prefix="~">~35</strong><span>Automated Pre-Publish QA Checks</span></div>
+    </div>
+  </section>
+
+  <!-- 6-STAGE INTERACTIVE WORKFLOW -->
+  <section id="workflow" class="wrap">
+    <h2 class="sec-title">Visual End-to-End Publishing Workflow</h2>
+    <p class="sec-sub">Click any stage or glowing arrow below to highlight the path and inspect the exact checklist, tools, and quality gates.</p>
+
+    <div class="wf-pipeline" id="wf-pipeline"></div>
+    <div class="glass wf-detail" id="wf-detail" aria-live="polite"></div>
+  </section>
+
+  <!-- TRY IT YOURSELF PLAYGROUND -->
+  <section id="playground" class="wrap">
+    <h2 class="sec-title">Try It Yourself — Interactive QA Playground</h2>
+    <p class="sec-sub">Test the Publishing QA Hub simulation on a sample draft post or drag the Before/After mobile table overflow fixer.</p>
+
+    <div class="play-grid">
+      <div class="glass sim-card">
+        <div class="sim-head">
+          <div>
+            <b style="font-size:16px">Publishing QA Hub Simulator</b>
+            <div style="font-size:12.5px;color:var(--muted)">Sample post: <i>10 WordPress Speed Tips (Draft)</i></div>
+          </div>
+          <button type="button" class="btn-primary" id="run-sim-btn">Run Live QA Scan →</button>
+        </div>
+
+        <div class="sim-pipe" id="sim-pipe">
+          <div class="sp-step" data-sp="0">1. Fetching HTML</div>
+          <div class="sp-step" data-sp="1">2. Blog QA Rules</div>
+          <div class="sp-step" data-sp="2">3. Image Relevance</div>
+          <div class="sp-step" data-sp="3">4. 7-Col Report</div>
+        </div>
+
+        <div class="sim-body">
+          <div id="sim-issues"></div>
+          <div class="ring-wrap">
+            <div class="ring-box">
+              <svg viewBox="0 0 104 104">
+                <defs>
+                  <linearGradient id="simGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6366f1"/>
+                    <stop offset="100%" stop-color="#06b6d4"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="52" cy="52" r="42"/>
+                <circle class="ring-fg" id="sim-ring" cx="52" cy="52" r="42"/>
+              </svg>
+              <div class="ring-num" id="sim-score">42</div>
+            </div>
+            <span class="pill fail" id="sim-verdict">Not Ready</span>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:8px" id="sim-hint">Click "Fix Issue" to resolve findings</div>
           </div>
         </div>
-        <div class="txt">
-          <span class="kind">Flagship project</span>
-          <h3>Publishing QA Hub</h3>
-          <p>A unified pre-publish platform combining Blog QA Checker and Framecheck Image Auditor. It reads up to 20 live post URLs per run without WordPress login, running ~35 checks across structure, SEO, and image relevance.</p>
-          <dl class="cs">
-            <dt>Challenge</dt><dd>Manual checks across 10+ sites let small errors slip through, and fixes weren’t tracked.</dd>
-            <dt>What I built</dt><dd>~35 automated checks, 16:9 &amp; 2 MB image auditing, unified readiness verdicts, 7-column fix-first reports, and Google Sheets auto-sync.</dd>
-            <dt>Result</dt><dd>One consistent standard for the whole team, and a clear list of what to fix before a post goes live.</dd>
-          </dl>
-          <div class="tags"><span>Product thinking</span><span>Content QA</span><span>SEO rules</span><span>Image audit</span><span>Google Sheets sync</span></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-            <a href="https://publishing-qa-hub-0033.onrender.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;background:var(--accent);color:#fff;text-decoration:none">Live App ↗</a>
-            <a href="https://github.com/Sachin8090583288/publishing-qa-hub" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line-strong);color:var(--ink);text-decoration:none">GitHub Repo ↗</a>
+      </div>
+
+      <div class="glass slider-card">
+        <b style="font-size:16px">Before / After: Table Overflow Fixer</b>
+        <p style="font-size:13px;color:var(--muted);margin:6px 0 0">Drag the handle to compare raw pasted tables vs. responsive CSS scroll-container wrapping (zero content altered).</p>
+        <div class="ba-wrap" id="ba-wrap">
+          <div class="ba-layer ba-after">
+            <span class="ba-label pill pass">After · Fits Mobile Screen</span>
+            <div style="overflow-x:auto">
+              <table class="ba-mini-tbl" style="table-layout:fixed;width:100%">
+                <tr><th>Metric</th><th>Target</th><th>Status</th></tr>
+                <tr><td>Aspect Ratio</td><td>16:9</td><td>Pass</td></tr>
+                <tr><td>File Size</td><td>&lt; 2 MB</td><td>Pass</td></tr>
+                <tr><td>Alt Text</td><td>Present</td><td>Pass</td></tr>
+              </table>
+            </div>
           </div>
+          <div class="ba-layer ba-before" id="ba-before">
+            <span class="ba-label pill fail">Before · Overflows 390px</span>
+            <table class="ba-mini-tbl ba-bad-tbl">
+              <tr><th>Metric Name</th><th>Target Specification</th><th>Current Live Status</th><th>Action Required</th></tr>
+              <tr><td>Aspect Ratio</td><td>Exact 16:9 (1280×720)</td><td>Sideways Scroll</td><td>Wrap container</td></tr>
+              <tr><td>File Size</td><td>Under 2 MB WebP</td><td>Cut off on mobile</td><td>Fix table CSS</td></tr>
+            </table>
+          </div>
+          <div class="ba-handle" id="ba-handle"><div class="ba-knob">↔</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section id="work" class="wrap">
+    <h2 class="sec-title">Selected Work &amp; Case Studies</h2>
+    <p class="sec-sub">Production tools and publishing engineering across 10+ WordPress properties.</p>
+
+    <div class="work-grid">
+      <article class="glass flagship">
+        <span class="pill info">Flagship Project · Unified Platform</span>
+        <h3 style="font-size:23px;margin:12px 0 8px">Publishing QA Hub</h3>
+        <p style="color:#cbd5e1;max-width:74ch;margin:0 0 14px">
+          I merged <b>Blog QA Checker</b> and <b>Framecheck Image Auditor</b> into one unified, self-contained Flask platform. It reads up to 20 live URLs per batch without requiring WordPress login, executes ~35 automated checks across structure, SEO, and image relevance (16:9 ratio, 2 MB limit, alt text, Gemini Vision), produces 7-column fix-first reports, and syncs directly with Google Sheets.
+        </p>
+        <div class="tag-row" style="margin-bottom:16px">
+          <span class="tag">Python / Flask</span>
+          <span class="tag">~35 QA Rules</span>
+          <span class="tag">Framecheck 16:9 Audit</span>
+          <span class="tag">7-Column Reports</span>
+          <span class="tag">Google Sheets Sync</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn-primary" href="https://publishing-qa-hub-0033.onrender.com/" target="_blank" rel="noopener">Open Live App ↗</a>
+          <a class="btn-ghost" href="https://github.com/Sachin8090583288/publishing-qa-hub" target="_blank" rel="noopener">GitHub Source Repo ↗</a>
         </div>
       </article>
-      <!-- 2 -->
-      <article class="slide" aria-roledescription="slide" aria-label="2 of 4">
-        <div class="vis" style="--tint:linear-gradient(150deg,var(--pass-soft),var(--surface-2))">
-          <div class="editor">
-            <div class="blk floaty"><em>Image</em><div class="bar"></div><span class="chip p">alt ✓</span></div>
-            <div class="blk"><em>H1</em><div class="bar" style="max-width:70%"></div></div>
-            <div class="blk h2"><em>H2</em><div class="bar" style="max-width:60%"></div></div>
-            <div class="blk h3"><em>H3</em><div class="bar" style="max-width:50%"></div></div>
-            <div class="blk h2"><em>H2</em><div class="bar" style="max-width:65%"></div></div>
-            <div class="blk"><em>SEO</em><div class="bar"></div><span class="chip p">152 chars</span></div>
+
+      <div class="sub-work-grid">
+        <article class="glass work-card">
+          <div>
+            <span class="pill pass">Core Publishing</span>
+            <h3>High-Volume Multi-Site WordPress Publishing</h3>
+            <p>End-to-end assembly in Gutenberg &amp; Elementor across 10+ sites—metadata, slugs, Yoast SEO, media optimization, and final QA at 1,000+ posts/month (personal best: 107 in a single day).</p>
           </div>
-        </div>
-        <div class="txt">
-          <span class="kind">Core publishing</span>
-          <h3>End-to-end WordPress publishing</h3>
-          <p>Taking a draft from a predefined template to a finished, correctly structured page in Gutenberg or Elementor, without breaking tone, layout or formatting.</p>
-          <dl class="cs">
-            <dt>Challenge</dt><dd>High volume across many sites, each with its own templates and brand rules.</dd>
-            <dt>My role</dt><dd>Build the post, optimise media, set metadata, slug and taxonomy, then run the final check.</dd>
-            <dt>Result</dt><dd>1,000+ posts a month, with a personal best of 107 in one day.</dd>
-          </dl>
-          <div class="tags"><span>Gutenberg</span><span>Elementor</span><span>Yoast SEO</span><span>Media optimisation</span></div>
-        </div>
-      </article>
-      <!-- 3 -->
-      <article class="slide" aria-roledescription="slide" aria-label="3 of 4">
-        <div class="vis" style="--tint:linear-gradient(150deg,var(--warn-soft),var(--surface-2))">
-          <div class="tbl-mini">
-            <div class="frame bad"><div class="lbl"><span class="chip f">Before</span>Table runs off the page</div>
-              <div class="rows"><div class="r h"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="r"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="r"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
-            <div class="frame good floaty"><div class="lbl"><span class="chip p">After</span>Fits every screen</div>
-              <div class="rows"><div class="r h"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="r"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="r"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+          <div class="tag-row"><span class="tag">WordPress</span><span class="tag">Gutenberg</span><span class="tag">Yoast SEO</span></div>
+        </article>
+
+        <article class="glass work-card">
+          <div>
+            <span class="pill warn">Troubleshooting</span>
+            <h3>Responsive HTML/CSS Table Overflow Engineering</h3>
+            <p>Diagnosed and fixed wide comparison tables breaking mobile viewports using clean scroll wrappers, fixed table layouts, and word-wrapping without altering a single cell of editorial content.</p>
           </div>
-        </div>
-        <div class="txt">
-          <span class="kind">Troubleshooting</span>
-          <h3>Fixing table overflow without changing content</h3>
-          <p>Comparison tables pasted into posts were wider than the content column, cutting off data on mobile and pushing the whole page sideways.</p>
-          <dl class="cs">
-            <dt>Challenge</dt><dd>Fix the layout while keeping every cell of the original content intact.</dd>
-            <dt>My process</dt><dd>Wrapped the table in a scroll container, set fixed layout and word-wrapping in HTML/CSS, then tested on mobile and desktop.</dd>
-            <dt>Result</dt><dd>Readable tables on every screen size, with no content lost. Try the slider further down.</dd>
-          </dl>
-          <div class="tags"><span>HTML</span><span>CSS</span><span>Responsive QA</span></div>
-        </div>
-      </article>
-      <!-- 4 -->
-      <article class="slide" aria-roledescription="slide" aria-label="4 of 4">
-        <div class="vis" style="--tint:linear-gradient(150deg,var(--dev-soft),var(--surface-2))">
-          <div class="board">
-            <div class="col"><h4>Draft</h4><div class="card-s mover" style="--c:var(--accent)"><div class="bar"></div><div class="bar s"></div><i></i></div><div class="card-s" style="--c:var(--tip)"><div class="bar"></div><i></i></div></div>
-            <div class="col"><h4>Editing</h4><div class="card-s" style="--c:var(--warn)"><div class="bar"></div><div class="bar s"></div><i></i></div></div>
-            <div class="col"><h4>QA</h4><div class="card-s" style="--c:var(--dev)"><div class="bar"></div><i></i></div><div class="card-s" style="--c:var(--fail)"><div class="bar"></div><div class="bar s"></div><i></i></div></div>
-            <div class="col"><h4>Live</h4><div class="card-s" style="--c:var(--pass)"><div class="bar"></div><div class="bar s"></div><i></i></div><div class="card-s" style="--c:var(--pass)"><div class="bar"></div><i></i></div><div class="card-s" style="--c:var(--pass)"><div class="bar"></div><i></i></div></div>
+          <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Mobile QA</span></div>
+        </article>
+
+        <article class="glass work-card">
+          <div>
+            <span class="pill info">Editorial Ops</span>
+            <h3>Cross-Functional Editorial Ops (Monday, EasyContent &amp; AI)</h3>
+            <p>Coordinated writers, editors, and designers via Monday.com &amp; EasyContent while integrating Arena.ai and ChatGPT workflows for alt text, headings, and structured QA tracking.</p>
           </div>
-        </div>
-        <div class="txt">
-          <span class="kind">Content operations</span>
-          <h3>Running the workflow with Monday, EasyContent and AI</h3>
-          <p>Keeping writers, editors, designers and developers in sync, so every article has a clear status from draft to live.</p>
-          <dl class="cs">
-            <dt>Challenge</dt><dd>Hundreds of articles in motion at once, with corrections coming from many people.</dd>
-            <dt>My role</dt><dd>Track status and deadlines on Monday, receive content through EasyContent, and use Claude and ChatGPT for alt text, heading and slug suggestions that I review before use.</dd>
-            <dt>Result</dt><dd>A documented trail of what was checked and fixed for every post.</dd>
-          </dl>
-          <div class="tags"><span>Monday</span><span>EasyContent</span><span>Claude</span><span>ChatGPT</span></div>
-        </div>
-      </article>
+          <div class="tag-row"><span class="tag">Monday.com</span><span class="tag">EasyContent</span><span class="tag">Arena.ai</span></div>
+        </article>
+      </div>
     </div>
-    <div class="dots" id="dots" role="tablist" aria-label="Choose a case study"></div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= PROCESS ================= -->
-<section id="process">
-  <div class="wrap">
-    <div class="shead rv">
-      <div>
-        <h2>How a post goes live</h2>
-        <p class="lede">The same six steps for every article, whichever site it’s for. Pick a step to see what I check.</p>
-      </div>
-    </div>
-    <div class="flow rv">
-      <ol class="steps" id="steps"><span class="prog" id="prog"></span></ol>
-      <div class="panel" id="panel" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
+  <!-- SKILLS, EXPERIENCE, EDUCATION -->
+  <section id="background" class="wrap">
+    <h2 class="sec-title">Skills, Experience &amp; Education</h2>
+    <p class="sec-sub">Combining CMS publishing craft with practical web engineering and automation.</p>
 
-<!-- ================= QA DEMO ================= -->
-<section id="qa" class="qa-sec">
-  <div class="wrap">
-    <div class="shead rv">
-      <div>
-        <h2>Try the Publishing QA Hub logic</h2>
-        <p class="lede">A sample audit, graded the way my Publishing QA Hub does it. Tick each finding as fixed and watch the verdict change. The score only counts what the writer controls.</p>
-      </div>
-    </div>
-    <div class="demo rv">
-      <div class="findings">
-        <div class="findings-h"><b>Sample post · 7 findings</b><small id="fixedCount">0 of 5 writer fixes done</small></div>
-        <div id="findList"></div>
-      </div>
-      <aside class="score" style="position:sticky">
-        <div class="burst" id="burst"></div>
-        <div class="ring">
-          <svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
-          <div class="num" id="scoreNum">0</div>
+    <div class="two-col">
+      <div class="glass info-card">
+        <h3>Skills &amp; Stack</h3>
+        <div class="tag-row">
+          <span class="tag">CMS Publishing (WordPress, Gutenberg, Elementor)</span>
+          <span class="tag">Content QA &amp; Pre-Publish Auditing</span>
+          <span class="tag">On-Page SEO (Yoast SEO, Slugs, Canonicals)</span>
+          <span class="tag">Analytics (GA4, Google Search Console)</span>
+          <span class="tag">HTML5 · CSS3 · JavaScript</span>
+          <span class="tag">Python · Flask</span>
+          <span class="tag">Git · GitHub · Render</span>
+          <span class="tag">AI Workflows (Arena.ai, ChatGPT, Gemini)</span>
         </div>
-        <span class="vd no" id="vd">Not ready</span>
-        <p id="vdText">Two must-fix issues are blocking this post.</p>
-        <button class="reset" id="resetQa">Reset audit</button>
-      </aside>
-    </div>
-  </div>
-</section>
 
-<!-- ================= BEFORE / AFTER ================= -->
-<section id="fix">
-  <div class="wrap ba-grid">
-    <div class="rv">
-      <h2>Before and after: an overflowing table</h2>
-      <p class="lede">Drag the handle to compare. Same content, same cells. Only the structure changed.</p>
-      <div class="ba-notes">
-        <div><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><p style="margin:0"><b>Spot it</b><span>The table was 900px wide inside a narrower column, so the last columns disappeared on mobile.</span></p></div>
-        <div><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span><p style="margin:0"><b>Fix it</b><span>Wrapped it in a scroll container with fixed layout and word-wrapping, without touching the text.</span></p></div>
-        <div><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><p style="margin:0"><b>Verify it</b><span>Checked the page on phone, tablet and desktop before marking it done.</span></p></div>
-      </div>
-    </div>
-    <div class="compare rv" id="compare" style="--pos:50%">
-      <div class="layer after">
-        <span class="tag">After</span>
-        <div class="page-art">
-          <p class="ttl">Best laptops for students</p>
-          <div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div>
-          <div class="tw"><table>
-            <tr><th>Model</th><th>Price</th><th>Battery</th><th>Weight</th></tr>
-            <tr><td>Model A</td><td>₹54,990</td><td>12 hours</td><td>1.3 kg</td></tr>
-            <tr><td>Model B</td><td>₹62,500</td><td>15 hours</td><td>1.2 kg</td></tr>
-            <tr><td>Model C</td><td>₹47,999</td><td>10 hours</td><td>1.5 kg</td></tr>
-          </table></div>
-          <div class="ln" style="width:88%;margin-top:14px"></div><div class="ln" style="width:60%"></div>
+        <h3 style="margin-top:22px">Certifications</h3>
+        <div class="tag-row">
+          <span class="tag">Infosys Springboard Certifications</span>
+          <span class="tag">Coursera Professional Certificates</span>
         </div>
       </div>
-      <div class="layer before">
-        <span class="tag">Before</span>
-        <div class="page-art">
-          <p class="ttl">Best laptops for students</p>
-          <div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div>
-          <table>
-            <tr><th>Model</th><th>Price</th><th>Battery</th><th>Weight</th></tr>
-            <tr><td>Model A</td><td>₹54,990</td><td>12 hours</td><td>1.3 kg</td></tr>
-            <tr><td>Model B</td><td>₹62,500</td><td>15 hours</td><td>1.2 kg</td></tr>
-            <tr><td>Model C</td><td>₹47,999</td><td>10 hours</td><td>1.5 kg</td></tr>
-          </table>
-          <div class="ln" style="width:88%;margin-top:14px"></div><div class="ln" style="width:60%"></div>
+
+      <div class="glass info-card">
+        <h3>Experience</h3>
+        <div class="exp-item">
+          <b>WordPress Publisher &amp; Content Writer Intern</b>
+          <small>BrightRays</small>
+          <p>Published and QA-audited high-volume WordPress articles across multiple properties, managing formatting, SEO metadata, media specs, and pre-publish quality checks.</p>
         </div>
-        <span class="cut"></span>
-      </div>
-      <div class="handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
-      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare before and after">
-    </div>
-  </div>
-</section>
+        <div class="exp-item">
+          <b>Accountant</b>
+          <small>Anshika Associates</small>
+          <p>Managed structured financial records, reconciliation, and accuracy-critical documentation with strict attention to detail.</p>
+        </div>
 
-<!-- ================= SKILLS ================= -->
-<section id="skills">
-  <div class="wrap">
-    <div class="shead rv"><div><h2>Skills and tools</h2><p class="lede">Grouped by what they help me do, not just a wall of logos.</p></div></div>
-    <div class="skills">
-      <div class="sk wide rv" style="--c:var(--accent)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h8"/></svg></div>
-        <h3>CMS publishing</h3>
-        <p>Building posts and pages from templates, scheduling and bulk publishing across many sites.</p>
-        <div class="list"><span>WordPress</span><span>Gutenberg</span><span>Elementor</span><span>Content types and taxonomies</span><span>Reusable templates</span><span>Page blocks</span><span>Content calendar</span><span>Bulk publishing</span></div>
-      </div>
-      <div class="sk rv" style="--c:var(--pass)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <h3>Content QA</h3>
-        <p>The pre-publish check behind every post.</p>
-        <div class="list"><span>Heading hierarchy</span><span>Link validation</span><span>Metadata</span><span>Brand guidelines</span><span>Proofreading</span></div>
-      </div>
-      <div class="sk rv" style="--c:var(--warn)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
-        <h3>On-page SEO</h3>
-        <p>Making each page easy to find and understand.</p>
-        <div class="list"><span>Yoast SEO</span><span>Title tags</span><span>Meta descriptions</span><span>Slugs</span><span>Alt text</span><span>Internal linking</span></div>
-      </div>
-      <div class="sk rv" style="--c:var(--tip)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-        <h3>Analytics</h3>
-        <p>Tracking publishing volume and page health.</p>
-        <div class="list"><span>Google Search Console</span><span>Google Analytics 4</span></div>
-      </div>
-      <div class="sk rv" style="--c:var(--dev)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
-        <h3>Technical</h3>
-        <p>Enough code to fix layouts and build my own tools.</p>
-        <div class="list"><span>HTML</span><span>CSS</span><span>Web content structure</span><span>MCA graduate</span></div>
-      </div>
-      <div class="sk rv" style="--c:var(--fail)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div>
-        <h3>Workflow and AI</h3>
-        <p>Coordinating the team and speeding up the checks.</p>
-        <div class="list"><span>Monday</span><span>EasyContent</span><span>Claude</span><span>ChatGPT</span><span>Canva</span><span>Google Workspace</span><span>MS Office</span></div>
+        <h3 style="margin-top:20px">Education</h3>
+        <div class="exp-item">
+          <b>Master of Computer Applications (MCA)</b>
+          <small>Chandigarh University</small>
+        </div>
+        <div class="exp-item">
+          <b>Bachelor of Technology (B.Tech)</b>
+          <small>CIPET Lucknow</small>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= EXPERIENCE ================= -->
-<section id="experience">
-  <div class="wrap">
-    <div class="shead rv"><div><h2>Experience</h2><p class="lede">1 year 10 months in content and CMS publishing, 5 years 9 months in total.</p></div></div>
-    <div class="exp-grid">
-      <ol class="tl rv">
-        <li class="now">
-          <time>March 2025 – Present</time>
-          <h3>WordPress Publisher</h3>
-          <div class="where">Digital publishing agency · Noida</div>
-          <p>Publishing and managing content across 10+ client WordPress sites. Running pre-publish QA on every article, optimising media, fixing formatting and broken links on live pages, and coordinating with writers, editors, designers and developers.</p>
-        </li>
-        <li>
-          <time>December 2024 – March 2025</time>
-          <h3>Content Writer Intern</h3>
-          <div class="where">Digital publishing agency · Noida</div>
-          <p>Wrote 10 articles a week of about 1,000 words each from keyword briefs, plus product page copy, social captions and ad copy. Fact-checked, proofread and ran plagiarism checks on every draft.</p>
-        </li>
-        <li>
-          <time>January 2021 – May 2022</time>
-          <h3>Accountant</h3>
-          <div class="where">Accounting and trading firm · Orai</div>
-          <p>Kept books, ledgers and bank reconciliations in Tally, prepared GST and TDS returns, and handled invoicing and client follow-ups. Where my eye for detail started.</p>
-        </li>
-      </ol>
-      <div class="edu rv">
-        <p class="subh">Education</p>
-        <div class="edu-card"><time>2022 – 2024</time><h3>Master of Computer Applications (MCA)</h3><span>Chandigarh University, Mohali</span></div>
-        <div class="edu-card"><time>2016 – 2020</time><h3>B.Tech, Plastic Engineering</h3><span>Central Institute of Plastics and Technology, Lucknow</span></div>
-        <p class="subh" style="margin-top:14px">Certifications</p>
-        <div class="edu-card"><h3>Angular and TypeScript</h3><span>Infosys</span></div>
-        <div class="edu-card"><h3>Advanced Business Analytics</h3><span>University of Colorado Boulder, Coursera</span></div>
-        <p class="subh" style="margin-top:14px">Languages and interests</p>
-        <div class="lang"><span>English, professional</span><span>Hindi, native</span><span>Cricket</span><span>Chess</span><span>Music</span></div>
+  <!-- CONTACT -->
+  <section id="contact" class="wrap">
+    <div class="glass info-card" style="text-align:center;padding:30px 22px">
+      <h2 class="sec-title">Let's Connect</h2>
+      <p class="sec-sub" style="margin:0 auto 20px">Open to WordPress Publishing, CMS Content Operations, and Content QA Engineering roles.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn-primary" href="mailto:sg359786@gmail.com">sg359786@gmail.com</a>
+        <a class="btn-ghost" href="tel:+918090583288">+91 80905 83288</a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/sachin-gupta-62329b170" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn-ghost" href="https://github.com/Sachin8090583288" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-box rv">
-      <h2>Need content that goes live right?</h2>
-      <p>I’m looking for Content Publisher, Web Publisher, CMS Specialist and Content QA roles, on-site in Noida or remote. Currently serving my notice period.</p>
-      <div class="c-links">
-        <a class="main" href="mailto:sg359786@gmail.com" id="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>sg359786@gmail.com</a>
-        <a href="https://www.linkedin.com/in/sachin-gupta-62329b170" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
-        <a href="tel:+918090583288"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+91 80905 83288</a>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Sachin Gupta</span><span>Designed to pass its own pre-publish check.</span></div></footer>
-<div class="copied" id="toast">Email copied</div>
+<footer class="layer">
+  <div class="wrap">Sachin Gupta · Built with zero raster images for instant loading on Render Free Tier</div>
+</footer>
 
 <script>
-(function(){
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $ = s => document.querySelector(s);
-const tickSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+(function () {
+  "use strict";
 
-/* Theme */
-const root = document.documentElement;
-try{ const t = localStorage.getItem('sg-theme'); if(t) root.dataset.theme = t; }catch(e){}
-$('#themeBtn').addEventListener('click',()=>{
-  const dark = root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
-  try{ localStorage.setItem('sg-theme', root.dataset.theme); }catch(e){}
-});
-
-/* Menu */
-const menu = $('#menu'), mb = $('#menuBtn');
-mb.addEventListener('click',()=>{ const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded',o); });
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded',false);}));
-
-/* Scroll progress + nav */
-const prog = $('#progress'), nav = $('#nav');
-const links = [...menu.querySelectorAll('a')];
-function onScroll(){
-  const h = document.documentElement.scrollHeight - innerHeight;
-  prog.style.width = (h>0 ? scrollY/h*100 : 0) + '%';
-  nav.classList.toggle('scrolled', scrollY > 10);
-  let cur = '';
-  links.forEach(a=>{ const s = document.querySelector(a.getAttribute('href')); if(s && s.getBoundingClientRect().top < 160) cur = a; });
-  links.forEach(a=>a.classList.toggle('active', a===cur));
-}
-addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-/* Reveal */
-const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-/* Counters */
-const cio = new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting) return; cio.unobserve(e.target);
-  const el = e.target, end = +el.dataset.count, pre = el.dataset.prefix||'', suf = el.dataset.suffix||'';
-  const fmt = n => pre + n.toLocaleString('en-IN') + suf;
-  if(reduce){ el.textContent = fmt(end); return; }
-  const t0 = performance.now(), dur = 1600;
-  (function step(t){ const p = Math.min((t-t0)/dur,1), v = Math.round(end*(1-Math.pow(1-p,4))); el.textContent = fmt(v); if(p<1) requestAnimationFrame(step); })(t0);
-}),{threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
-
-/* Marquee */
-const tools = [['WordPress','var(--accent)'],['Gutenberg','var(--accent-2)'],['Elementor','var(--fail)'],['Yoast SEO','var(--pass)'],['Google Search Console','var(--tip)'],['Google Analytics 4','var(--warn)'],['Monday','var(--fail)'],['EasyContent','var(--pass)'],['Claude','var(--warn)'],['ChatGPT','var(--pass)'],['HTML','var(--warn)'],['CSS','var(--tip)'],['Canva','var(--accent-2)'],['Google Workspace','var(--tip)'],['MS Office','var(--accent)']];
-const pills = tools.map(([n,c])=>`<span class="pill"><i style="--c:${c}"></i>${n}</span>`).join('');
-$('#marquee').innerHTML = pills + pills.replace(/class="pill"/g,'class="pill" aria-hidden="true"');
-
-/* Hero QA animation */
-const checks = [
-  ['Post title and post type','Pass'],
-  ['H1 → H2 → H3 outline','Pass'],
-  ['Featured image size','1200×675'],
-  ['Alt text on images','6 of 6'],
-  ['Internal and external links','warn'],
-  ['Meta description','152 chars'],
-  ['URL slug and taxonomy','Pass'],
-  ['Author bio','Pass'],
-];
-const ul = $('#checks');
-ul.innerHTML = checks.map(c=>`<li><span class="st">${tickSvg}</span><span class="lbl">${c[0]}</span><span class="val"></span></li>`).join('');
-const lis = [...ul.children], vd = $('#verdict'), pub = $('#pubBtn'), today = $('#todayCount'), chip = $('#chip');
-const wait = ms => new Promise(r=>setTimeout(r,ms));
-function finalState(){
-  lis.forEach((li,i)=>{ li.className='pass'; li.querySelector('.val').textContent = checks[i][1]==='warn' ? '4 internal' : checks[i][1]; });
-  vd.className='verdict good'; vd.textContent='Looks good'; pub.className='pub done'; pub.textContent='Published'; today.textContent='107'; chip.classList.add('show');
-}
-async function runQA(){
-  while(true){
-    lis.forEach(li=>{li.className='';li.querySelector('.val').textContent='';});
-    vd.className='verdict'; vd.textContent='Waiting'; pub.className='pub'; pub.textContent='Publish'; today.textContent='106'; chip.classList.remove('show');
-    await wait(900);
-    vd.className='verdict run'; vd.textContent='Checking…';
-    let warnLi = null;
-    for(let i=0;i<lis.length;i++){
-      const li = lis[i]; li.className='run'; await wait(520);
-      if(checks[i][1]==='warn'){ li.className='warn'; li.querySelector('.val').textContent='1 broken link'; warnLi = li; vd.className='verdict warn'; vd.textContent='Needs fixes'; }
-      else { li.className='pass'; li.querySelector('.val').textContent=checks[i][1]; }
-      await wait(140);
+  /* 1. Particle Mesh */
+  const canvas = document.getElementById("mesh");
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0;
+    const pts = [];
+    const n = window.innerWidth < 700 ? 24 : 44;
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    await wait(1100);
-    if(warnLi){ warnLi.className='run'; warnLi.querySelector('.val').textContent='Fixing…'; await wait(1000); warnLi.className='pass'; warnLi.querySelector('.val').textContent='4 internal'; }
-    vd.className='verdict good'; vd.textContent='Looks good'; pub.className='pub ready'; await wait(1000);
-    pub.className='pub done'; pub.textContent='Published'; today.textContent='107'; chip.classList.add('show');
-    await wait(5200);
+    resize();
+    window.addEventListener("resize", resize);
+    for (let i = 0; i < n; i++) {
+      pts.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.32, vy: (Math.random() - 0.5) * 0.32 });
+    }
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(129,140,248,0.5)"; ctx.fill();
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 130) {
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(99,102,241,${(1 - d / 130) * 0.2})`; ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   }
-}
-reduce ? finalState() : runQA();
 
-/* Carousel */
-const car = $('#carousel'), slides = [...car.children], dotsEl = $('#dots');
-slides.forEach((s,i)=>{ const b=document.createElement('button'); b.setAttribute('role','tab'); b.setAttribute('aria-label','Case study '+(i+1)); b.addEventListener('click',()=>go(i,true)); dotsEl.appendChild(b); });
-const dots = [...dotsEl.children];
-let idx = 0, timer = null, paused = false;
-function go(i,user){ idx = (i+slides.length)%slides.length; car.scrollTo({left: slides[idx].offsetLeft - car.offsetLeft, behavior: reduce?'auto':'smooth'}); setDots(); if(user) restart(); }
-function setDots(){ dots.forEach((d,i)=>{d.classList.toggle('on',i===idx); d.setAttribute('aria-selected',i===idx);}); }
-car.addEventListener('scroll',()=>{ const i = Math.round(car.scrollLeft / car.clientWidth); if(i!==idx){ idx=i; setDots(); } },{passive:true});
-$('#prev').addEventListener('click',()=>go(idx-1,true));
-$('#next').addEventListener('click',()=>go(idx+1,true));
-car.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();go(idx+1,true);} if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1,true);} });
-function restart(){ clearInterval(timer); if(reduce) return; timer = setInterval(()=>{ if(!paused) go(idx+1); }, 7000); }
-['mouseenter','focusin','touchstart'].forEach(ev=>car.addEventListener(ev,()=>paused=true,{passive:true}));
-['mouseleave','focusout'].forEach(ev=>car.addEventListener(ev,()=>paused=false));
-new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) paused = true; else if(!car.matches(':hover')) paused=false; })).observe(car);
-setDots(); restart();
+  /* 2. Animated Metric Count-Up */
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    const target = Number(el.dataset.count);
+    const prefix = el.dataset.prefix || "";
+    const suffix = el.dataset.suffix || "";
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - start) / 900);
+      const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = prefix + val.toLocaleString() + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
 
-/* Workflow */
-const steps = [
-  {t:'Receive the brief',d:'Content arrives through EasyContent or the team board with a template, target site and deadline.',l:['Confirm the right site and template','Check the brief, keyword and word count','Note the brand guidelines for that site','Set status on Monday'],tools:['EasyContent','Monday']},
-  {t:'Build in WordPress',d:'I create or update the post from the predefined template, keeping structure, tone and formatting intact.',l:['Post type, title and author','H1, H2 and H3 in the right order','Lists, tables and blocks formatted','No layout broken on existing pages'],tools:['Gutenberg','Elementor']},
-  {t:'Prepare media',d:'Every image, video and document is optimised for the web before it goes in.',l:['Featured image at the right size','Aspect ratio and file size in spec','Descriptive alt text on every image','Captions and credits where needed'],tools:['Canva','WordPress Media']},
-  {t:'SEO and metadata',d:'The page gets everything search engines and readers need to understand it.',l:['Title tag and meta description','Clean URL slug','Categories and tags','Internal links to related posts'],tools:['Yoast SEO']},
-  {t:'Pre-publish QA',d:'The structured check, run on every article. My Publishing QA Hub makes it consistent across the team.',l:['Broken and hijacked links','Empty or skipped headings','Missing alt text and heavy images','Accuracy against brand rules'],tools:['Publishing QA Hub','Claude','ChatGPT']},
-  {t:'Publish and monitor',d:'The post goes live or is scheduled, then I confirm it’s healthy and log what was checked.',l:['Publish or schedule on time','Verify the live page on mobile','Fix anything flagged after launch','Track volume in GA4 and Search Console'],tools:['GA4','Search Console','Monday']},
-];
-const stepsEl = $('#steps'), panel = $('#panel'), progEl = $('#prog');
-steps.forEach((s,i)=>{ const li=document.createElement('li'); li.innerHTML=`<button type="button"><span class="n">${i+1}</span><b>${s.t}</b></button>`; stepsEl.appendChild(li); });
-const sBtns = [...stepsEl.querySelectorAll('button')];
-let sIdx = 0, sTimer = null;
-const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
-function showStep(i){
-  sIdx = i; const s = steps[i];
-  sBtns.forEach((b,j)=>{ b.classList.toggle('on',j===i); b.classList.toggle('done',j<i); b.setAttribute('aria-current', j===i ? 'step' : 'false'); });
-  const first = sBtns[0].getBoundingClientRect(), cur = sBtns[i].getBoundingClientRect();
-  progEl.style.height = (cur.top - first.top) + 'px';
-  panel.innerHTML = `<div class="panel-inner"><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${check}<span>${x}</span></li>`).join('')}</ul><div class="tool">Tools:${s.tools.map(t=>`<span>${t}</span>`).join('')}</div></div>`;
-}
-sBtns.forEach((b,i)=>b.addEventListener('click',()=>{ clearInterval(sTimer); showStep(i); }));
-showStep(0);
-if(!reduce){
-  const fio = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting && !sTimer){ sTimer = setInterval(()=>showStep((sIdx+1)%steps.length), 4200); } }),{threshold:.4});
-  fio.observe(panel);
-}
-addEventListener('resize',()=>showStep(sIdx));
+  /* 3. Interactive 6-Stage Workflow */
+  const stages = [
+    {
+      title: "Brief & Intake",
+      sub: "EasyContent & Monday.com",
+      desc: "Every article enters with a verified brief, target keyword, site template, and publishing deadline.",
+      checks: ["Confirm target WordPress property & template", "Verify keyword, word count & brief notes", "Log intake status & owner on Monday.com"],
+      tools: ["EasyContent", "Monday.com"]
+    },
+    {
+      title: "CMS Assembly",
+      sub: "WordPress, Gutenberg & Elementor",
+      desc: "Clean block assembly preserving hierarchy, editorial tone, lists, and responsive tables.",
+      checks: ["Set post title, author, category & tags", "Enforce single H1 and clean H2 → H3 nesting", "Wrap comparison tables for mobile safety"],
+      tools: ["WordPress", "Gutenberg", "Elementor"]
+    },
+    {
+      title: "Media & On-Page SEO",
+      sub: "WebP/Size Spec, Alt Text, Yoast SEO",
+      desc: "Every image and SEO field is verified against strict production specs before QA.",
+      checks: ["Exact 16:9 featured & editorial image ratio", "Under 2 MB file size with descriptive alt text", "Yoast SEO title, meta description & clean slug"],
+      tools: ["Yoast SEO", "WebP", "WordPress Media"]
+    },
+    {
+      title: "Automated Pre-Publish QA",
+      sub: "Publishing QA Hub: Structure + Image Audit",
+      desc: "Publishing QA Hub runs Blog QA Checker and Framecheck Image Auditor together in one pass.",
+      checks: ["Scan up to 20 live URLs without WP login", "Detect broken/hijacked links & skipped headings", "Audit 16:9 geometry, size & AI image relevance"],
+      tools: ["Publishing QA Hub", "Blog QA Checker", "Framecheck"]
+    },
+    {
+      title: "Fix-First Triage",
+      sub: "7-Column Report & Google Sheets Sync",
+      desc: "Issues are prioritized into Must-Fix / Should-Fix lists and synced straight to the team checklist.",
+      checks: ["Review unified readiness score & verdict", "Export 7-column report (TSV/CSV/Excel/PDF)", "Sync pending runs to Google Sheets via Apps Script"],
+      tools: ["7-Column Report", "Google Sheets", "Apps Script"]
+    },
+    {
+      title: "Publish & Monitor",
+      sub: "Live Indexing, GSC & GA4",
+      desc: "Post goes live or scheduled, followed by live mobile verification and search performance tracking.",
+      checks: ["Confirm HTTP 200 live render on mobile", "Verify canonical & indexable robots meta", "Monitor indexing & traffic in GSC and GA4"],
+      tools: ["Google Search Console", "GA4", "Monday.com"]
+    }
+  ];
 
-/* QA demo */
-const finds = [
-  {sev:'f',lab:'Must fix',t:'Heading skips from H2 to H4',s:'Under “Pricing and plans”',why:'Skipped levels break the outline that screen readers and search engines rely on.',w:true},
-  {sev:'f',lab:'Must fix',t:'Broken link to /old-buying-guide',s:'Returns a 404 page',why:'Dead links waste a reader’s click and leak authority from the page.',w:true},
-  {sev:'w',lab:'Should fix',t:'2 images missing alt text',s:'Images 3 and 5',why:'Alt text describes images for people who can’t see them, and helps image search.',w:true},
-  {sev:'w',lab:'Should fix',t:'Only 1 internal link',s:'Recommended: at least 3',why:'Internal links guide readers to related posts and help new pages get found.',w:true},
-  {sev:'h',lab:'Check by hand',t:'Author bio looks generic',s:'Same text as 14 other posts',why:'A tool can flag it, but a person decides whether it’s accurate for this author.',w:true},
-  {sev:'d',lab:'For your developer',t:'Theme outputs two H1 tags',s:'Site-wide, not counted in the score',why:'Theme issues are routed into one ticket per site instead of every post.',w:false},
-  {sev:'t',lab:'Tip',t:'One paragraph runs over 150 words',s:'Second section',why:'Shorter paragraphs are easier to read on mobile.',w:false},
-];
-const fl = $('#findList');
-fl.innerHTML = finds.map((f,i)=>`<div class="find" data-i="${i}">
-  <input type="checkbox" class="tick" id="f${i}" ${f.w?'':'disabled'} aria-label="Mark “${f.t}” as fixed">
-  <div class="ftxt"><span class="chip ${f.sev}" style="display:inline-block;margin-bottom:6px">${f.lab}</span><b><label for="f${i}">${f.t}</label></b><span>${f.s}</span><button class="more" type="button" aria-expanded="false">Why it matters</button><span class="why">${f.why}</span></div>
-</div>`).join('');
-const ringFg = $('#ringFg'), C = 2*Math.PI*52; ringFg.style.strokeDasharray = C;
-const writer = finds.filter(f=>f.w).length;
-let lastVerdict = 'no';
-function update(){
-  const rows = [...fl.children]; let done = 0, mustLeft = 0, shouldLeft = 0;
-  rows.forEach((r,i)=>{ const c = r.querySelector('.tick').checked; r.classList.toggle('fixed',c); if(finds[i].w && c) done++; if(!c && finds[i].sev==='f') mustLeft++; if(!c && finds[i].sev==='w') shouldLeft++; });
-  const score = Math.round(done/writer*100);
-  $('#scoreNum').textContent = score;
-  ringFg.style.strokeDashoffset = C*(1-score/100);
-  $('#fixedCount').textContent = `${done} of ${writer} writer fixes done`;
-  const v = $('#vd'), tx = $('#vdText');
-  let state;
-  if(mustLeft){ state='no'; v.textContent='Not ready'; tx.textContent = mustLeft===1 ? 'One must-fix issue is blocking this post.' : 'Two must-fix issues are blocking this post.'; ringFg.style.stroke='var(--fail)'; }
-  else if(shouldLeft){ state='mid'; v.textContent='Needs fixes'; tx.textContent='Nothing is blocking, but a few fixes are still worth making.'; ringFg.style.stroke='var(--warn)'; }
-  else { state='ok'; v.textContent='Looks good'; tx.textContent='Ready to publish. Developer and tip items don’t count against the writer.'; ringFg.style.stroke='var(--pass)'; }
-  v.className = 'vd '+state;
-  if(state==='ok' && lastVerdict!=='ok' && !reduce) burst();
-  lastVerdict = state;
-}
-fl.addEventListener('change',update);
-fl.addEventListener('click',e=>{ const b = e.target.closest('.more'); if(!b) return; const r = b.closest('.find'); const o = r.classList.toggle('open'); b.setAttribute('aria-expanded',o); b.textContent = o ? 'Hide note' : 'Why it matters'; });
-$('#resetQa').addEventListener('click',()=>{ fl.querySelectorAll('.tick').forEach(t=>t.checked=false); update(); });
-function burst(){
-  const b = $('#burst'); b.innerHTML='';
-  const cols=['var(--pass)','var(--accent)','var(--warn)','var(--tip)','var(--accent-2)'];
-  for(let i=0;i<28;i++){ const s=document.createElement('i'); const a=Math.random()*Math.PI*2, d=60+Math.random()*90;
-    s.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*360}deg;background:${cols[i%5]}`; b.appendChild(s); }
-  setTimeout(()=>b.innerHTML='',1100);
-}
-update();
+  const wfPipe = document.getElementById("wf-pipeline");
+  const wfDetail = document.getElementById("wf-detail");
+  let activeStage = 3; // Highlight Automated Pre-Publish QA by default
 
-/* Before / after */
-const cmp = $('#compare'), rng = $('#baRange');
-rng.addEventListener('input',()=>cmp.style.setProperty('--pos', rng.value+'%'));
-if(!reduce){
-  const bio = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; bio.unobserve(cmp);
-    let t0=null; const anim=t=>{ if(!t0)t0=t; const p=Math.min((t-t0)/2200,1); const v = 50 + Math.sin(p*Math.PI*2)*28*(1-p); rng.value=v; cmp.style.setProperty('--pos',v+'%'); if(p<1) requestAnimationFrame(anim); }; requestAnimationFrame(anim);
-  }),{threshold:.6});
-  bio.observe(cmp);
-}
+  function renderWorkflow() {
+    wfPipe.innerHTML = stages.map((st, idx) => {
+      const cls = idx === activeStage ? "active" : (idx < activeStage ? "done" : "");
+      const node = `<button type="button" class="wf-node ${cls}" data-stage="${idx}">
+        <span class="wf-num">${idx + 1}</span>
+        <b>${st.title}</b>
+        <small>${st.sub}</small>
+      </button>`;
+      const arrow = idx < stages.length - 1
+        ? `<button type="button" class="wf-arrow ${idx < activeStage ? "lit" : ""}" data-stage="${idx + 1}" aria-label="Next stage">→</button>`
+        : "";
+      return node + arrow;
+    }).join("");
 
-/* Email copy toast */
-$('#mail').addEventListener('click',()=>{ try{ navigator.clipboard.writeText('sg359786@gmail.com').then(()=>{ const t=$('#toast'); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }).catch(()=>{}); }catch(e){} });
+    const s = stages[activeStage];
+    wfDetail.innerHTML = `
+      <div class="wf-detail-grid">
+        <div>
+          <span class="pill info">Stage ${activeStage + 1} of 6</span>
+          <h3 style="margin:10px 0 6px;font-size:20px">${s.title}</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px">${s.desc}</p>
+          <ul class="wf-list">${s.checks.map(c => `<li><span style="color:var(--pass)">✓</span><span>${c}</span></li>`).join("")}</ul>
+        </div>
+        <div>
+          <b style="font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Tools &amp; Quality Gates</b>
+          <div class="tag-row">${s.tools.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+      </div>`;
+  }
+
+  wfPipe.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-stage]");
+    if (!btn) return;
+    activeStage = Number(btn.dataset.stage);
+    renderWorkflow();
+  });
+  renderWorkflow();
+
+  /* 4. Interactive Publishing QA Hub Simulator */
+  const simIssuesData = [
+    { id: "h", level: "Must Fix", cls: "fail", title: "Skipped heading H2 → H4", pts: 18, detail: "Section outline jumps over H3 in article body" },
+    { id: "l", level: "Must Fix", cls: "fail", title: "Broken external link (HTTP 404)", pts: 18, detail: "Outbound citation returns 404 Not Found" },
+    { id: "i", level: "Must Fix", cls: "fail", title: "Oversized unoptimized image (2.8 MB)", pts: 14, detail: "Exceeds 2 MB limit; convert to compressed WebP" },
+    { id: "a", level: "Should Fix", cls: "warn", title: "Missing alt text on body image #2", pts: 8, detail: "Empty alt attribute hurts accessibility & SEO" }
+  ];
+  const fixedSet = new Set();
+  const simIssuesEl = document.getElementById("sim-issues");
+  const simScoreEl = document.getElementById("sim-score");
+  const simRingEl = document.getElementById("sim-ring");
+  const simVerdictEl = document.getElementById("sim-verdict");
+  const simHintEl = document.getElementById("sim-hint");
+  const circ = 2 * Math.PI * 42;
+  simRingEl.style.strokeDasharray = String(circ);
+
+  function renderSim() {
+    let score = 42;
+    simIssuesData.forEach(it => { if (fixedSet.has(it.id)) score += it.pts; });
+    score = Math.min(100, score);
+    simScoreEl.textContent = String(score);
+    simRingEl.style.strokeDashoffset = String(circ * (1 - score / 100));
+
+    if (score >= 100) {
+      simVerdictEl.className = "pill pass";
+      simVerdictEl.textContent = "Ready to Publish";
+      simHintEl.textContent = "All 4 checks resolved!";
+    } else if (score >= 75) {
+      simVerdictEl.className = "pill warn";
+      simVerdictEl.textContent = "Needs Fixes";
+      simHintEl.textContent = `${simIssuesData.length - fixedSet.size} issue(s) left`;
+    } else {
+      simVerdictEl.className = "pill fail";
+      simVerdictEl.textContent = "Not Ready";
+      simHintEl.textContent = "Click \"Fix Issue\" to resolve findings";
+    }
+
+    simIssuesEl.innerHTML = simIssuesData.map(it => {
+      const isDone = fixedSet.has(it.id);
+      return `<div class="issue-item ${isDone ? "fixed" : ""}">
+        <div class="issue-meta">
+          <span class="pill ${it.cls}" style="font-size:10.5px;padding:2px 8px;margin-bottom:4px">${it.level}</span>
+          <b>${it.title}</b>
+          <small>${it.detail}</small>
+        </div>
+        <button type="button" class="fix-btn ${isDone ? "done" : ""}" data-fix="${it.id}">${isDone ? "Fixed ✓" : "Fix Issue"}</button>
+      </div>`;
+    }).join("");
+  }
+
+  simIssuesEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-fix]");
+    if (!btn) return;
+    const id = btn.dataset.fix;
+    if (fixedSet.has(id)) fixedSet.delete(id);
+    else fixedSet.add(id);
+    renderSim();
+  });
+
+  document.getElementById("run-sim-btn").addEventListener("click", () => {
+    fixedSet.clear();
+    renderSim();
+    const steps = document.querySelectorAll("#sim-pipe .sp-step");
+    steps.forEach(s => s.classList.remove("active", "done"));
+    let i = 0;
+    steps[0].classList.add("active");
+    const t = setInterval(() => {
+      steps[i].classList.remove("active");
+      steps[i].classList.add("done");
+      i++;
+      if (i < steps.length) steps[i].classList.add("active");
+      else clearInterval(t);
+    }, 320);
+  });
+  renderSim();
+
+  /* 5. Before / After Table Slider */
+  const baWrap = document.getElementById("ba-wrap");
+  const baBefore = document.getElementById("ba-before");
+  const baHandle = document.getElementById("ba-handle");
+  let dragging = false;
+  function setSplit(clientX) {
+    const r = baWrap.getBoundingClientRect();
+    const pct = Math.max(8, Math.min(92, ((clientX - r.left) / r.width) * 100));
+    baBefore.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    baHandle.style.left = pct + "%";
+  }
+  baWrap.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    baWrap.setPointerCapture(e.pointerId);
+    setSplit(e.clientX);
+  });
+  baWrap.addEventListener("pointermove", (e) => { if (dragging) setSplit(e.clientX); });
+  baWrap.addEventListener("pointerup", () => { dragging = false; });
+  baWrap.addEventListener("pointercancel", () => { dragging = false; });
 })();
 </script>
 </body>
