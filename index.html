@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -39,6 +39,7 @@
     color: var(--text);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   a { color: #a5b4fc; text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -53,7 +54,7 @@
   header.nav {
     position: sticky; top: 0; z-index: 20;
     border-bottom: 1px solid var(--line);
-    background: rgba(7, 11, 20, 0.8);
+    background: rgba(7, 11, 20, 0.84);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
@@ -104,13 +105,16 @@
   .pill.warn { background: var(--warn-bg); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
   .pill.fail { background: var(--fail-bg); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
   .pill.info { background: rgba(99, 102, 241, 0.15); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.35); }
+  .pill.cyan { background: rgba(6, 182, 212, 0.15); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35); }
 
-  section { padding: 42px 0; }
-  .sec-title { font-size: clamp(22px, 2.8vw, 28px); margin: 0 0 8px; letter-spacing: -0.02em; }
-  .sec-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 24px; max-width: 66ch; }
+  section { padding: 40px 0; }
+  .sec-kicker { margin-bottom: 10px; }
+  .sec-title { font-size: clamp(22px, 2.8vw, 29px); margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sec-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; max-width: 72ch; }
+  .sub-block-title { font-size: 18px; margin: 28px 0 8px; letter-spacing: -0.01em; }
 
   /* Hero */
-  .hero { padding: 54px 0 36px; }
+  .hero { padding: 50px 0 32px; }
   .status-badge {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
@@ -118,17 +122,30 @@
   }
   .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 10px var(--pass); }
   .hero h1 {
-    font-size: clamp(32px, 4.6vw, 50px); line-height: 1.12; letter-spacing: -0.03em;
+    font-size: clamp(30px, 4.4vw, 48px); line-height: 1.13; letter-spacing: -0.03em;
     margin: 16px 0 12px;
     background: linear-gradient(135deg, #fff 15%, #a5b4fc 60%, #67e8f9 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .hero .lede { font-size: 17px; color: var(--muted); max-width: 68ch; margin: 0 0 22px; }
-  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+  .hero .lede { font-size: 16.5px; color: var(--muted); max-width: 72ch; margin: 0 0 22px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
   .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .metric { padding: 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
   .metric strong { display: block; font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
   .metric span { font-size: 12.5px; color: var(--muted); }
+
+  /* Multi-Source Banner */
+  .source-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    margin-bottom: 18px;
+  }
+  .source-box {
+    padding: 14px 15px; border-radius: 12px;
+    background: rgba(15, 23, 42, 0.72); border: 1px solid var(--line);
+  }
+  .source-box small { display: block; color: var(--cyan); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .source-box b { display: block; font-size: 13.5px; margin-bottom: 4px; }
+  .source-box span { display: block; font-size: 12px; color: var(--muted); line-height: 1.45; }
 
   /* Interactive 6-Stage Workflow */
   .wf-pipeline {
@@ -162,7 +179,7 @@
   }
   .wf-arrow.lit { color: var(--cyan); text-shadow: 0 0 12px var(--cyan); animation: arrowPulse 1.5s infinite; }
   @keyframes arrowPulse { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
-  .wf-detail { margin-top: 16px; padding: 20px 22px; }
+  .wf-detail { margin-top: 14px; padding: 20px 22px; }
   .wf-detail-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
   .wf-list { list-style: none; padding: 0; margin: 10px 0 0; }
   .wf-list li { display: flex; gap: 8px; align-items: flex-start; margin: 7px 0; font-size: 13.5px; color: #cbd5e1; }
@@ -172,8 +189,68 @@
     background: rgba(15, 23, 42, 0.8); border: 1px solid var(--line); color: #cbd5e1;
   }
 
-  /* Playground */
-  .play-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+  /* SVG Venn Diagram Showcase */
+  .venn-card { padding: 22px; margin-top: 22px; }
+  .venn-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: center; }
+  .venn-svg { width: 100%; height: auto; display: block; }
+  .barrier-list { display: flex; flex-direction: column; gap: 10px; }
+  .barrier-item {
+    padding: 12px 14px; border-radius: 12px;
+    background: rgba(7, 11, 20, 0.6); border: 1px solid var(--line);
+  }
+  .barrier-item b { display: block; font-size: 13.5px; color: #fff; margin-bottom: 3px; }
+  .barrier-item small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .barrier-center {
+    border-color: rgba(6, 182, 212, 0.45);
+    background: linear-gradient(145deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.12));
+  }
+
+  /* Representative 2026 Articles Showcase */
+  .honesty-note {
+    padding: 13px 16px; border-radius: 12px; margin: 14px 0 16px;
+    background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.28);
+    color: #cbd5e1; font-size: 13.5px;
+  }
+  .filter-bar { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 16px; }
+  .filter-btn {
+    padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; border: 1px solid var(--line); background: rgba(15, 23, 42, 0.78);
+    color: var(--muted); transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(6, 182, 212, 0.2));
+    border-color: var(--cyan); color: #fff;
+  }
+  .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .art-card {
+    padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .art-card:hover { transform: translateY(-2px); border-color: rgba(99, 102, 241, 0.45); }
+  .art-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .art-date { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .art-card h4 { margin: 0 0 8px; font-size: 15.5px; line-height: 1.38; color: #f8fafc; }
+  .art-meta { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+  .art-link {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    color: #67e8f9; margin-top: 10px;
+  }
+  .art-card.hidden { display: none; }
+
+  /* Core Publishing Craft 3-col cards */
+  .sub-work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+  .work-card { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .work-card h3 { margin: 8px 0; font-size: 17px; }
+  .work-card p { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+
+  /* Section 2 Flagship QA Hub & Playground */
+  .flagship {
+    padding: 26px;
+    border: 1px solid rgba(99, 102, 241, 0.45);
+    background: linear-gradient(145deg, rgba(22, 32, 58, 0.88), rgba(13, 21, 38, 0.88));
+  }
+  .play-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; margin-top: 20px; }
   .sim-card, .slider-card { padding: 22px; }
   .sim-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
   .sim-pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
@@ -233,18 +310,6 @@
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   }
 
-  /* Selected Work */
-  .work-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-  .flagship {
-    padding: 26px;
-    border: 1px solid rgba(99, 102, 241, 0.45);
-    background: linear-gradient(145deg, rgba(22, 32, 58, 0.88), rgba(13, 21, 38, 0.88));
-  }
-  .sub-work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .work-card { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
-  .work-card h3 { margin: 8px 0; font-size: 17px; }
-  .work-card p { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
-
   /* Skills, Experience, Education, Contact */
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .info-card { padding: 22px; }
@@ -261,11 +326,11 @@
   }
 
   @media (max-width: 900px) {
-    .metrics, .sub-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .play-grid, .wf-detail-grid, .two-col { grid-template-columns: 1fr; }
+    .metrics, .source-strip, .sub-work-grid, .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .play-grid, .wf-detail-grid, .two-col, .venn-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
-    .metrics, .sub-work-grid, .sim-body { grid-template-columns: 1fr; }
+    .metrics, .source-strip, .sub-work-grid, .article-grid, .sim-body { grid-template-columns: 1fr; }
     .sim-pipe { grid-template-columns: repeat(2, 1fr); }
     nav.links { display: none; }
   }
@@ -283,9 +348,9 @@
       Sachin Gupta
     </a>
     <nav class="links">
-      <a href="#workflow">Workflow</a>
+      <a href="#publishing-showcase">Publishing Craft</a>
+      <a href="#qa-hub">Publishing QA Hub</a>
       <a href="#playground">Live QA Sandbox</a>
-      <a href="#work">Selected Work</a>
       <a href="#background">Skills &amp; Experience</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -301,37 +366,293 @@
     </div>
     <h1>Sachin Gupta — Senior Publisher (WordPress Editor) | WordPress Publisher | Content QA Specialist</h1>
     <p class="lede">
-      With ~2 yrs of WordPress CMS &amp; Content QA experience (3 yrs 5 mos total), I manage high-volume WordPress publishing pipelines across 10+ properties and build automated pre-publish QA systems that catch SEO, structure, broken-link, and image-compliance issues before articles go live.
+      With ~2 yrs of WordPress CMS &amp; Content QA experience (3 yrs 5 mos total), I specialize in high-volume manual content publishing—transforming MS Word, Google Docs, and EasyContent drafts into clean WordPress HTML, responsive tables, and SEO-compliant live pages across 10+ properties—backed by custom pre-publish QA automation.
     </p>
     <div class="hero-cta">
-      <a class="btn-primary" href="#workflow">Explore Workflow →</a>
-      <a class="btn-ghost" href="#playground">Try Live QA Sandbox</a>
-      <a class="btn-ghost" href="https://publishing-qa.onrender.com/" target="_blank" rel="noopener">View Publishing QA Hub ↗</a>
+      <a class="btn-primary" href="#publishing-showcase">Explore Publishing Craft →</a>
+      <a class="btn-ghost" href="#qa-hub">Publishing QA Hub (Section 2)</a>
+      <a class="btn-ghost" href="https://publishing-qa.onrender.com/" target="_blank" rel="noopener">Open Live QA App ↗</a>
     </div>
 
     <div class="metrics">
       <div class="metric"><strong data-count="1000" data-suffix="+">1,000+</strong><span>Articles / Month Published</span></div>
       <div class="metric"><strong data-count="10" data-suffix="+">10+</strong><span>WordPress Sites Managed</span></div>
       <div class="metric"><strong data-count="107" data-suffix="">107</strong><span>Articles in a Single Day (Best)</span></div>
-      <div class="metric"><strong data-count="35" data-prefix="~">~35</strong><span>Automated Pre-Publish QA Checks</span></div>
+      <div class="metric"><strong data-count="35" data-prefix="~">~35</strong><span>Pre-Publish QA Standards Checked</span></div>
     </div>
   </section>
 
-  <!-- 6-STAGE INTERACTIVE WORKFLOW -->
-  <section id="workflow" class="wrap">
-    <h2 class="sec-title">Visual End-to-End Publishing Workflow</h2>
-    <p class="sec-sub">Click any stage or glowing arrow below to highlight the path and inspect the exact checklist, tools, and quality gates.</p>
+  <!-- SECTION 1: CONTENT PUBLISHING CRAFT & MULTI-SITE SHOWCASE -->
+  <section id="publishing-showcase" class="wrap">
+    <div class="sec-kicker"><span class="pill pass">Section 1 · Core Content Publishing Craft</span></div>
+    <h2 class="sec-title">Content Publishing Craft &amp; Multi-Site Showcase</h2>
+    <p class="sec-sub">
+      Before automating checks, my core craft is taking messy drafts from any editorial source and delivering clean, fast, accessible, on-brand WordPress pages at scale.
+    </p>
+
+    <!-- Visual Publishing Workflow Pipeline -->
+    <div class="source-strip">
+      <div class="source-box">
+        <small>1. Any Draft Source</small>
+        <b>MS Word · Docs · EasyContent</b>
+        <span>Cleanly strips pasted inline spans, weird styles, and broken spacing from any writer tool.</span>
+      </div>
+      <div class="source-box">
+        <small>2. Media &amp; SEO Prep</small>
+        <b>WebP · 16:9 · Yoast SEO</b>
+        <span>Compresses images (&lt;2 MB), writes descriptive alt text, sets titles, meta descriptions &amp; slugs.</span>
+      </div>
+      <div class="source-box">
+        <small>3. WordPress HTML &amp; Tables</small>
+        <b>Gutenberg · Responsive Tables</b>
+        <span>Enforces semantic H1 → H2 → H3 outlines and wraps wide comparison tables for mobile safety.</span>
+      </div>
+      <div class="source-box">
+        <small>4. Multi-Site Publication</small>
+        <b>10+ Properties · GA4 &amp; GSC</b>
+        <span>Publishes 1,000+ posts/month (107/day peak) with verified indexing, canonicals &amp; links.</span>
+      </div>
+    </div>
 
     <div class="wf-pipeline" id="wf-pipeline"></div>
     <div class="glass wf-detail" id="wf-detail" aria-live="polite"></div>
+
+    <!-- SVG Venn Diagram: Overcoming Multi-Source Publishing Barriers -->
+    <div class="glass venn-card">
+      <h3 style="margin:0 0 6px;font-size:19px">How I Eliminate Multi-Source Publishing Barriers</h3>
+      <p style="margin:0 0 16px;color:var(--muted);font-size:13.5px">
+        Every article sits at the intersection of three disciplines—and the overlapping <b>Barrier Zones</b> are where manual WordPress craft makes or breaks live quality.
+      </p>
+      <div class="venn-grid">
+        <div>
+          <svg class="venn-svg" viewBox="0 0 760 460" role="img" aria-label="Venn diagram showing Multi-Source Drafts, HTML/Tables and Media Prep, and On-Page SEO and WP Standards intersecting at Zero-Friction Live Publication">
+            <defs>
+              <radialGradient id="vgCenter" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.38"/>
+                <stop offset="100%" stop-color="#6366f1" stop-opacity="0.08"/>
+              </radialGradient>
+            </defs>
+
+            <!-- 3 Overlapping Circles -->
+            <circle cx="275" cy="185" r="145" fill="rgba(99,102,241,0.16)" stroke="#818cf8" stroke-width="2.2"/>
+            <circle cx="485" cy="185" r="145" fill="rgba(6,182,212,0.15)" stroke="#22d3ee" stroke-width="2.2"/>
+            <circle cx="380" cy="300" r="145" fill="rgba(139,92,246,0.16)" stroke="#c084fc" stroke-width="2.2"/>
+
+            <!-- Divider Lines Highlighting Barrier Zones -->
+            <line x1="380" y1="62" x2="380" y2="178" stroke="rgba(245,158,11,0.75)" stroke-width="1.6" stroke-dasharray="5,4"/>
+            <line x1="215" y1="278" x2="318" y2="232" stroke="rgba(245,158,11,0.75)" stroke-width="1.6" stroke-dasharray="5,4"/>
+            <line x1="545" y1="278" x2="442" y2="232" stroke="rgba(245,158,11,0.75)" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+            <!-- Circle 1 Label -->
+            <text x="200" y="128" text-anchor="middle" fill="#e0e7ff" font-size="14" font-weight="800">1. Multi-Source Drafts</text>
+            <text x="200" y="148" text-anchor="middle" fill="#94a3b8" font-size="11.5">MS Word · Google Docs</text>
+            <text x="200" y="164" text-anchor="middle" fill="#94a3b8" font-size="11.5">EasyContent · Raw Copy</text>
+
+            <!-- Circle 2 Label -->
+            <text x="560" y="128" text-anchor="middle" fill="#cffafe" font-size="14" font-weight="800">2. HTML/Tables &amp; Media</text>
+            <text x="560" y="148" text-anchor="middle" fill="#94a3b8" font-size="11.5">Clean Gutenberg Blocks</text>
+            <text x="560" y="164" text-anchor="middle" fill="#94a3b8" font-size="11.5">Responsive Tables · 16:9 WebP</text>
+
+            <!-- Circle 3 Label -->
+            <text x="380" y="388" text-anchor="middle" fill="#f3e8ff" font-size="14" font-weight="800">3. On-Page SEO &amp; WP Standards</text>
+            <text x="380" y="407" text-anchor="middle" fill="#94a3b8" font-size="11.5">H1/H2/H3 · Yoast Meta · Clean Slugs · Internal Links</text>
+
+            <!-- Barrier Zone Callouts -->
+            <rect x="315" y="76" width="130" height="40" rx="8" fill="#1e1b2e" stroke="rgba(245,158,11,0.6)" stroke-width="1.2"/>
+            <text x="380" y="93" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">BARRIER ZONE 1∩2</text>
+            <text x="380" y="108" text-anchor="middle" fill="#e2e8f0" font-size="10">Pasted Bloat &amp; Overflow</text>
+
+            <rect x="132" y="256" width="134" height="40" rx="8" fill="#1e1b2e" stroke="rgba(245,158,11,0.6)" stroke-width="1.2"/>
+            <text x="199" y="273" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">BARRIER ZONE 1∩3</text>
+            <text x="199" y="288" text-anchor="middle" fill="#e2e8f0" font-size="10">Missing Meta &amp; Links</text>
+
+            <rect x="494" y="256" width="134" height="40" rx="8" fill="#1e1b2e" stroke="rgba(245,158,11,0.6)" stroke-width="1.2"/>
+            <text x="561" y="273" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">BARRIER ZONE 2∩3</text>
+            <text x="561" y="288" text-anchor="middle" fill="#e2e8f0" font-size="10">Heavy Images &amp; Alt Gaps</text>
+
+            <!-- Center Intersection -->
+            <circle cx="380" cy="224" r="64" fill="url(#vgCenter)" stroke="#67e8f9" stroke-width="2"/>
+            <text x="380" y="213" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">Zero-Friction</text>
+            <text x="380" y="229" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">Live Publication</text>
+            <text x="380" y="246" text-anchor="middle" fill="#67e8f9" font-size="10" font-weight="700">1,000+ Posts / Mo</text>
+          </svg>
+        </div>
+
+        <div class="barrier-list">
+          <div class="barrier-item">
+            <b>Zone 1∩2: Pasted HTML Bloat &amp; Table Overflow</b>
+            <small>Raw MS Word / Google Docs pastes break mobile viewports. I normalize blocks and wrap wide comparison tables cleanly without altering copy.</small>
+          </div>
+          <div class="barrier-item">
+            <b>Zone 2∩3: Heavy Media &amp; Broken Headings</b>
+            <small>Oversized PNGs and skipped headings hurt Core Web Vitals &amp; SEO. I enforce 16:9 WebP (&lt;2 MB), alt text, and strict H1 → H2 → H3 hierarchy.</small>
+          </div>
+          <div class="barrier-item">
+            <b>Zone 1∩3: Missing Metadata &amp; Weak Linking</b>
+            <small>Drafts often lack Yoast meta tags, clean slugs, and internal links. I validate every SEO field, canonical, and outbound citation before release.</small>
+          </div>
+          <div class="barrier-item barrier-center">
+            <b>Center: Zero-Friction Live Publication</b>
+            <small>Where all three align: fast, mobile-safe, search-ready posts across 10+ WordPress properties.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Representative 2026 Live Articles Grid -->
+    <h3 class="sub-block-title">Multi-Site Publishing Network (BrightRays) — Representative 2026 Articles</h3>
+    <div class="honesty-note">
+      <b>Transparency Note:</b> During my tenure at BrightRays (2025–2026), I published and QA'd high-volume content across these multi-site WordPress properties. The verified live 2026 articles below from <b>waityouneedthis.com</b>, <b>gigwise.com</b>, and <b>9thimpact.com</b> represent the exact publishing format, structured HTML tables, H1/H2/H3 hierarchy, optimized media, and on-page SEO standards I worked with.
+    </div>
+
+    <div class="filter-bar" id="site-filters" role="group" aria-label="Filter articles by website">
+      <button type="button" class="filter-btn active" data-filter="all">All Properties (9)</button>
+      <button type="button" class="filter-btn" data-filter="waityouneedthis">waityouneedthis.com (3)</button>
+      <button type="button" class="filter-btn" data-filter="gigwise">gigwise.com (3)</button>
+      <button type="button" class="filter-btn" data-filter="9thimpact">9thimpact.com (3)</button>
+    </div>
+
+    <div class="article-grid" id="article-grid">
+      <article class="glass art-card" data-site="waityouneedthis">
+        <div>
+          <div class="art-top"><span class="pill cyan">waityouneedthis.com</span><span class="art-date">Sep 17, 2026</span></div>
+          <h4>39 Summer Nail Ideas for Every Style, From Bold to Neutral</h4>
+          <p class="art-meta">2 HTML Tables · 21 H2 / 54 H3 · 39 Alt-Tagged Images · Meta &amp; OG Verified</p>
+        </div>
+        <a class="art-link" href="https://waityouneedthis.com/nail-summer-ideas/" target="_blank" rel="noopener">Read Live Article ↗</a>
+      </article>
+
+      <article class="glass art-card" data-site="waityouneedthis">
+        <div>
+          <div class="art-top"><span class="pill cyan">waityouneedthis.com</span><span class="art-date">Sep 17, 2026</span></div>
+          <h4>Best Collagen Foods for Skin, Hair, and Joints</h4>
+          <p class="art-meta">4 HTML Tables · 21 H2 / 28 H3 · 12 Alt-Tagged Images · Meta &amp; OG Verified</p>
+        </div>
+        <a class="art-link" href="https://waityouneedthis.com/best-collagen-foods/" target="_blank" rel="noopener">Read Live Article ↗</a>
+      </article>
+
+      <article class="glass art-card" data-site="waityouneedthis">
+        <div>
+          <div class="art-top"><span class="pill cyan">waityouneedthis.com</span><span class="art-date">Sep 08, 2026</span></div>
+          <h4>What Is Matcha Made Of? From Tea Leaves to Your Cup</h4>
+          <p class="art-meta">7 HTML Tables · 26 H2 / 28 H3 · 7 Alt-Tagged Images · Meta &amp; OG Verified</p>
+        </div>
+        <a class="art-link" href="https://waityouneedthis.com/what-is-matcha-made-of/" target="_blank" rel="noopener">Read Live Article ↗</a>
+      </article>
+
+      <article class="glass art-card" data-site="gigwise">
+        <div>
+          <div class="art-top"><span class="pill info">gigwise.com</span><span class="art-date">Nov 30, 2026</span></div>
+          <h4>What the Esports and Traditional Sports Crossover Looks Like in 2026</h4>
+          <p class="art-meta">7 HTML Tables · 24 H2 / 23 H3 · Structured SEO Meta &amp; OG Image</p>
+        </div>
+        <a class="art-link" href="https://www.gigwise.com/how-technology-is-blurring-the-lines-between-sports-gaming-and-entertainment/" target="_blank" rel="noopener">Read Live Article ↗</a>
+      </article>
+
+      <article class="glass art-card" data-site="gigwise">
+        <div>
+          <div class="art-top"><span class="pill info">gigwise.com</span><span class="art-date">Nov 27, 2026</span></div>
+          <h4>Yacht Charter Zadar, Croatia, With Prices, Marinas and Island Routes</h4>
+          <p class="art-meta">8 HTML Tables · 21 H2 / 29 H3 · Structured SEO Meta &amp; OG Image</p>
+        </div>
+        <a class="art-link" href="https://www.gigwise.com/sailing-zadar-your-easy-guide-to-yacht-rentals-and-island-routes/" target="_blank" rel="noopener">Read Live Article ↗</a>
+      </article>
+
+      <article class="glass art-card" data-site="gigwise">
+        <div>
+          <div class="art-top"><span class="pill info">gigwise.com</span><span class="art-date">Nov 16, 2026</span></div>
+          <h4>Mobile Gaming Trends Across the Middle East and How People Play</h4>
+          <p class="art-meta">5 HTML Tables · 26 H2 / 22 H3 · Structured SEO Meta &amp; OG Image</p>
+        </div>
+        <a class="art-link" href="https://www.gigwise.com/how-mobile-gaming-habits-are-evolving-in-the-middle-east/" target="_blank" rel="noopener">Read Live Article ↗</a>
+      </article>
+
+      <article class="glass art-card" data-site="9thimpact">
+        <div>
+          <div class="art-top"><span class="pill pass">9thimpact.com</span><span class="art-date">Nov 13, 2026</span></div>
+          <h4>Overwatch 2 Heroes List With Every Role, Name and Ability</h4>
+          <p class="art-meta">5 HTML Tables · 19 H2 / 77 H3 · 55 Alt-Tagged Images · Meta &amp; OG Verified</p>
+        </div>
+        <a class="art-link" href="https://9thimpact.com/overwatch-2-characters/" target="_blank" rel="noopener">Read Live Article ↗</a>
+      </article>
+
+      <article class="glass art-card" data-site="9thimpact">
+        <div>
+          <div class="art-top"><span class="pill pass">9thimpact.com</span><span class="art-date">Nov 06, 2026</span></div>
+          <h4>All 90 Honkai Star Rail Characters, Teams &amp; Free Picks</h4>
+          <p class="art-meta">5 HTML Tables · 28 H2 / 109 H3 · 58 Alt-Tagged Images · Meta &amp; OG Verified</p>
+        </div>
+        <a class="art-link" href="https://9thimpact.com/honkai-star-rail-characters/" target="_blank" rel="noopener">Read Live Article ↗</a>
+      </article>
+
+      <article class="glass art-card" data-site="9thimpact">
+        <div>
+          <div class="art-top"><span class="pill pass">9thimpact.com</span><span class="art-date">Nov 03, 2026</span></div>
+          <h4>23 Best Space Games: Top Picks for Every Type of Player</h4>
+          <p class="art-meta">1 HTML Table · 22 H2 / 39 H3 · 24 Alt-Tagged Images · Meta &amp; OG Verified</p>
+        </div>
+        <a class="art-link" href="https://9thimpact.com/best-space-games/" target="_blank" rel="noopener">Read Live Article ↗</a>
+      </article>
+    </div>
+
+    <!-- Core Publishing Craft Highlights -->
+    <div class="sub-work-grid">
+      <article class="glass work-card">
+        <div>
+          <span class="pill pass">Core Publishing</span>
+          <h3>High-Volume Multi-Site WordPress Publishing</h3>
+          <p>End-to-end assembly in Gutenberg &amp; Elementor across 10+ sites—metadata, slugs, Yoast SEO, media optimization, and final QA at 1,000+ posts/month (personal best: 107 in a single day).</p>
+        </div>
+        <div class="tag-row"><span class="tag">WordPress</span><span class="tag">Gutenberg</span><span class="tag">Yoast SEO</span></div>
+      </article>
+
+      <article class="glass work-card">
+        <div>
+          <span class="pill warn">Troubleshooting</span>
+          <h3>Responsive HTML/CSS Table Overflow Engineering</h3>
+          <p>Diagnosed and fixed wide comparison tables breaking mobile viewports using clean scroll wrappers, fixed table layouts, and word-wrapping without altering a single cell of editorial content.</p>
+        </div>
+        <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Mobile QA</span></div>
+      </article>
+
+      <article class="glass work-card">
+        <div>
+          <span class="pill info">Editorial Ops</span>
+          <h3>Cross-Functional Editorial Ops (Monday, EasyContent &amp; AI)</h3>
+          <p>Coordinated writers, editors, and designers via Monday.com &amp; EasyContent while integrating Arena.ai and ChatGPT workflows for alt text, headings, and structured QA tracking.</p>
+        </div>
+        <div class="tag-row"><span class="tag">Monday.com</span><span class="tag">EasyContent</span><span class="tag">Arena.ai</span></div>
+      </article>
+    </div>
   </section>
 
-  <!-- TRY IT YOURSELF PLAYGROUND -->
-  <section id="playground" class="wrap">
-    <h2 class="sec-title">Try It Yourself — Interactive QA Playground</h2>
-    <p class="sec-sub">Test the Publishing QA Hub simulation on a sample draft post or drag the Before/After mobile table overflow fixer.</p>
+  <!-- SECTION 2: PUBLISHING QA HUB & LIVE SANDBOX -->
+  <section id="qa-hub" class="wrap">
+    <div class="sec-kicker"><span class="pill info">Section 2 · Pre-Publish QA Automation</span></div>
+    <h2 class="sec-title">Publishing QA Hub &amp; Interactive Sandbox</h2>
+    <p class="sec-sub">To support my manual publishing workflow at scale, I built and deployed an automated QA platform that catches structural, SEO, link, and image issues before release.</p>
 
-    <div class="play-grid">
+    <article class="glass flagship">
+      <span class="pill info">Flagship Engineering Project · Unified Platform</span>
+      <h3 style="font-size:23px;margin:12px 0 8px">Publishing QA Hub</h3>
+      <p style="color:#cbd5e1;max-width:74ch;margin:0 0 14px">
+        I merged <b>Blog QA Checker</b> and <b>Framecheck Image Auditor</b> into one unified, self-contained Python/Flask platform. It reads up to 20 live URLs per batch without requiring WordPress login, executes ~35 automated checks across structure, SEO, and image relevance (16:9 ratio, 2 MB limit, alt text, Gemini Vision), produces 7-column fix-first reports, and syncs directly with Google Sheets.
+      </p>
+      <div class="tag-row" style="margin-bottom:16px">
+        <span class="tag">Python / Flask</span>
+        <span class="tag">~35 QA Rules</span>
+        <span class="tag">Framecheck 16:9 Audit</span>
+        <span class="tag">7-Column Reports</span>
+        <span class="tag">Google Sheets Sync</span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn-primary" href="https://publishing-qa.onrender.com/" target="_blank" rel="noopener">Open Live App (Password: team) ↗</a>
+        <a class="btn-ghost" href="https://github.com/Sachin8090583288/publishing-qa-hub" target="_blank" rel="noopener">GitHub Source Repo ↗</a>
+      </div>
+    </article>
+
+    <!-- TRY IT YOURSELF PLAYGROUND -->
+    <div id="playground" class="play-grid">
       <div class="glass sim-card">
         <div class="sim-head">
           <div>
@@ -399,72 +720,17 @@
     </div>
   </section>
 
-  <!-- SELECTED WORK -->
-  <section id="work" class="wrap">
-    <h2 class="sec-title">Selected Work &amp; Case Studies</h2>
-    <p class="sec-sub">Production tools and publishing engineering across 10+ WordPress properties.</p>
-
-    <div class="work-grid">
-      <article class="glass flagship">
-        <span class="pill info">Flagship Project · Unified Platform</span>
-        <h3 style="font-size:23px;margin:12px 0 8px">Publishing QA Hub</h3>
-        <p style="color:#cbd5e1;max-width:74ch;margin:0 0 14px">
-          I merged <b>Blog QA Checker</b> and <b>Framecheck Image Auditor</b> into one unified, self-contained Flask platform. It reads up to 20 live URLs per batch without requiring WordPress login, executes ~35 automated checks across structure, SEO, and image relevance (16:9 ratio, 2 MB limit, alt text, Gemini Vision), produces 7-column fix-first reports, and syncs directly with Google Sheets.
-        </p>
-        <div class="tag-row" style="margin-bottom:16px">
-          <span class="tag">Python / Flask</span>
-          <span class="tag">~35 QA Rules</span>
-          <span class="tag">Framecheck 16:9 Audit</span>
-          <span class="tag">7-Column Reports</span>
-          <span class="tag">Google Sheets Sync</span>
-        </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn-primary" href="https://publishing-qa.onrender.com/" target="_blank" rel="noopener">Open Live App ↗</a>
-          <a class="btn-ghost" href="https://github.com/Sachin8090583288/publishing-qa-hub" target="_blank" rel="noopener">GitHub Source Repo ↗</a>
-        </div>
-      </article>
-
-      <div class="sub-work-grid">
-        <article class="glass work-card">
-          <div>
-            <span class="pill pass">Core Publishing</span>
-            <h3>High-Volume Multi-Site WordPress Publishing</h3>
-            <p>End-to-end assembly in Gutenberg &amp; Elementor across 10+ sites—metadata, slugs, Yoast SEO, media optimization, and final QA at 1,000+ posts/month (personal best: 107 in a single day).</p>
-          </div>
-          <div class="tag-row"><span class="tag">WordPress</span><span class="tag">Gutenberg</span><span class="tag">Yoast SEO</span></div>
-        </article>
-
-        <article class="glass work-card">
-          <div>
-            <span class="pill warn">Troubleshooting</span>
-            <h3>Responsive HTML/CSS Table Overflow Engineering</h3>
-            <p>Diagnosed and fixed wide comparison tables breaking mobile viewports using clean scroll wrappers, fixed table layouts, and word-wrapping without altering a single cell of editorial content.</p>
-          </div>
-          <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Mobile QA</span></div>
-        </article>
-
-        <article class="glass work-card">
-          <div>
-            <span class="pill info">Editorial Ops</span>
-            <h3>Cross-Functional Editorial Ops (Monday, EasyContent &amp; AI)</h3>
-            <p>Coordinated writers, editors, and designers via Monday.com &amp; EasyContent while integrating Arena.ai and ChatGPT workflows for alt text, headings, and structured QA tracking.</p>
-          </div>
-          <div class="tag-row"><span class="tag">Monday.com</span><span class="tag">EasyContent</span><span class="tag">Arena.ai</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- SKILLS, EXPERIENCE, EDUCATION -->
   <section id="background" class="wrap">
     <h2 class="sec-title">Skills, Experience &amp; Education</h2>
-    <p class="sec-sub">Combining CMS publishing craft with practical web engineering and automation.</p>
+    <p class="sec-sub">Combining hands-on CMS publishing craft with practical web engineering and QA automation.</p>
 
     <div class="two-col">
       <div class="glass info-card">
         <h3>Skills &amp; Stack</h3>
         <div class="tag-row">
           <span class="tag">CMS Publishing (WordPress, Gutenberg, Elementor)</span>
+          <span class="tag">Multi-Source Draft Cleanup (Word, Docs, EasyContent)</span>
           <span class="tag">Content QA &amp; Pre-Publish Auditing</span>
           <span class="tag">On-Page SEO (Yoast SEO, Slugs, Canonicals)</span>
           <span class="tag">Analytics (GA4, Google Search Console)</span>
@@ -492,7 +758,7 @@
         <div class="exp-item">
           <b>WordPress Publisher</b>
           <small>BrightRays · Noida, India · March 2025 – September 2026</small>
-          <p>Created, edited, and published high-volume WordPress articles across 10+ properties, managing template formatting, SEO metadata, media specs (16:9, &lt;2 MB, alt text), and ~35-point pre-publish QA checks.</p>
+          <p>Created, edited, and published high-volume WordPress articles across 10+ properties, managing template formatting, responsive HTML tables, SEO metadata, media specs (16:9, &lt;2 MB, alt text), and ~35-point pre-publish QA checks.</p>
         </div>
         <div class="exp-item">
           <b>Content Writer Intern</b>
@@ -522,7 +788,7 @@
   <section id="contact" class="wrap">
     <div class="glass info-card" style="text-align:center;padding:30px 22px">
       <h2 class="sec-title">Let's Connect</h2>
-      <p class="sec-sub" style="margin:0 auto 20px">Open to WordPress Publishing, CMS Content Operations, and Content QA Engineering roles.</p>
+      <p class="sec-sub" style="margin:0 auto 20px">Open to Senior Publisher, WordPress Editor, CMS Content Operations, and Content QA Engineering roles.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
         <a class="btn-primary" href="mailto:sg359786@gmail.com">sg359786@gmail.com</a>
         <a class="btn-ghost" href="tel:+918090583288">+91 80905 83288</a>
@@ -600,31 +866,31 @@
   /* 3. Interactive 6-Stage Workflow */
   const stages = [
     {
-      title: "Brief & Intake",
-      sub: "EasyContent & Monday.com",
-      desc: "Every article enters with a verified brief, target keyword, site template, and publishing deadline.",
-      checks: ["Confirm target WordPress property & template", "Verify keyword, word count & brief notes", "Log intake status & owner on Monday.com"],
-      tools: ["EasyContent", "Monday.com"]
+      title: "Multi-Source Draft Intake",
+      sub: "Word, Docs, EasyContent & Monday.com",
+      desc: "Drafts arrive from MS Word, Google Docs, EasyContent, or raw text with target keywords, property templates, and deadlines.",
+      checks: ["Confirm target WordPress property & template", "Strip messy pasted spans & inline font bloat", "Verify keyword, word count & Monday.com intake"],
+      tools: ["MS Word", "Google Docs", "EasyContent", "Monday.com"]
     },
     {
-      title: "CMS Assembly",
-      sub: "WordPress, Gutenberg & Elementor",
-      desc: "Clean block assembly preserving hierarchy, editorial tone, lists, and responsive tables.",
-      checks: ["Set post title, author, category & tags", "Enforce single H1 and clean H2 → H3 nesting", "Wrap comparison tables for mobile safety"],
-      tools: ["WordPress", "Gutenberg", "Elementor"]
+      title: "WordPress HTML & Tables",
+      sub: "Gutenberg, Elementor & Clean Markup",
+      desc: "Clean block assembly preserving editorial tone, semantic headings, lists, and mobile-safe comparison tables.",
+      checks: ["Set post title, author, category & tags", "Enforce single H1 and clean H2 → H3 nesting", "Wrap comparison tables for 390px mobile safety"],
+      tools: ["WordPress", "Gutenberg", "Elementor", "HTML5/CSS3"]
     },
     {
       title: "Media & On-Page SEO",
       sub: "WebP/Size Spec, Alt Text, Yoast SEO",
-      desc: "Every image and SEO field is verified against strict production specs before QA.",
+      desc: "Every image and SEO field is verified against strict production specs before publication.",
       checks: ["Exact 16:9 featured & editorial image ratio", "Under 2 MB file size with descriptive alt text", "Yoast SEO title, meta description & clean slug"],
       tools: ["Yoast SEO", "WebP", "WordPress Media"]
     },
     {
-      title: "Automated Pre-Publish QA",
-      sub: "Publishing QA Hub: Structure + Image Audit",
-      desc: "Publishing QA Hub runs Blog QA Checker and Framecheck Image Auditor together in one pass.",
-      checks: ["Scan up to 20 live URLs without WP login", "Detect broken/hijacked links & skipped headings", "Audit 16:9 geometry, size & AI image relevance"],
+      title: "Structured Pre-Publish QA",
+      sub: "~35 Checks + Publishing QA Hub",
+      desc: "Combines manual editorial verification with Publishing QA Hub across structure, links, SEO, and image relevance.",
+      checks: ["Audit links for 404s, redirects & hijacked domains", "Verify internal links & zero skipped headings", "Scan up to 20 URLs/batch with Gemini Vision check"],
       tools: ["Publishing QA Hub", "Blog QA Checker", "Framecheck"]
     },
     {
@@ -635,17 +901,17 @@
       tools: ["7-Column Report", "Google Sheets", "Apps Script"]
     },
     {
-      title: "Publish & Monitor",
-      sub: "Live Indexing, GSC & GA4",
-      desc: "Post goes live or scheduled, followed by live mobile verification and search performance tracking.",
-      checks: ["Confirm HTTP 200 live render on mobile", "Verify canonical & indexable robots meta", "Monitor indexing & traffic in GSC and GA4"],
+      title: "Live Publish & Monitor",
+      sub: "Multi-Site Release, GSC & GA4",
+      desc: "Post goes live or scheduled across 10+ properties, followed by live mobile verification and search performance tracking.",
+      checks: ["Confirm HTTP 200 live render on mobile & desktop", "Verify canonical & indexable robots meta", "Monitor indexing & volume in GSC and GA4"],
       tools: ["Google Search Console", "GA4", "Monday.com"]
     }
   ];
 
   const wfPipe = document.getElementById("wf-pipeline");
   const wfDetail = document.getElementById("wf-detail");
-  let activeStage = 3; // Highlight Automated Pre-Publish QA by default
+  let activeStage = 1; // Highlight WordPress HTML & Tables craft by default
 
   function renderWorkflow() {
     wfPipe.innerHTML = stages.map((st, idx) => {
@@ -685,7 +951,20 @@
   });
   renderWorkflow();
 
-  /* 4. Interactive Publishing QA Hub Simulator */
+  /* 4. Filterable 2026 Representative Articles */
+  const filterBar = document.getElementById("site-filters");
+  const artCards = document.querySelectorAll("#article-grid .art-card");
+  filterBar.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    const f = btn.dataset.filter;
+    filterBar.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+    artCards.forEach(card => {
+      card.classList.toggle("hidden", f !== "all" && card.dataset.site !== f);
+    });
+  });
+
+  /* 5. Interactive Publishing QA Hub Simulator */
   const simIssuesData = [
     { id: "h", level: "Must Fix", cls: "fail", title: "Skipped heading H2 → H4", pts: 18, detail: "Section outline jumps over H3 in article body" },
     { id: "l", level: "Must Fix", cls: "fail", title: "Broken external link (HTTP 404)", pts: 18, detail: "Outbound citation returns 404 Not Found" },
@@ -761,7 +1040,7 @@
   });
   renderSim();
 
-  /* 5. Before / After Table Slider */
+  /* 6. Before / After Table Slider */
   const baWrap = document.getElementById("ba-wrap");
   const baBefore = document.getElementById("ba-before");
   const baHandle = document.getElementById("ba-handle");
@@ -784,4 +1063,3 @@
 </script>
 </body>
 </html>
-
